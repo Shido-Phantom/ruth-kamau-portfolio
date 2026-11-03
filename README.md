@@ -32,6 +32,34 @@ For production, run `npm run build` and Flask serves `frontend/dist` at http://1
 
 Set `DB_PATH` to point the API at a different database file, for example a scratch copy while testing.
 
+## Deploying on Netlify
+
+Everything is configured in `netlify.toml`, so no terminal is needed.
+
+**One-time setup:**
+1. In Netlify, go to **Add new site → Import an existing project → GitHub** and pick `Shido-Phantom/ruth-kamau-portfolio`.
+2. Leave the build settings as they are; Netlify reads them from `netlify.toml`. Click **Deploy**.
+3. Under **Site configuration → Forms**, click **Enable form detection**, then trigger a new deploy (**Deploys → Trigger deploy**). Contact messages will then appear under **Forms → contact**.
+4. Optional: under **Forms → Form notifications**, add an email notification so each new message is emailed to you.
+
+**After that,** every push to `main` deploys automatically. Netlify runs the frontend tests first and publishes only if they pass. Pull requests get their own preview URL.
+
+**How it works without Flask:**
+
+| Feature | Netlify | Local (Flask) |
+|---|---|---|
+| Portfolio data | Built from `db.json` into `/data/portfolio.json`; `/api/portfolio` is rewritten to it | `GET /api/portfolio` |
+| CV download | Copied to `/cv/Ruth_Kamau_CV.docx`; `/api/cv` is rewritten to it | `GET /api/cv` |
+| Contact form | **Netlify Forms** (`VITE_CONTACT_MODE=netlify`), with spam filtering via the `website` honeypot | `POST /api/messages`, saved to `db.json` |
+
+To change the content, edit `db.json` and push; Netlify rebuilds the site.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every push and pull request:
+- the backend tests (pytest), and
+- the frontend tests and build, once for each contact mode (`api` and `netlify`).
+
 ## API
 
 | Method | Path             | Description                                                        |
@@ -73,8 +101,8 @@ Edit `db.json` directly. The API picks up changes on the next request, with no r
 ## Tests
 
 ```powershell
-cd backend;  .\.venv\Scripts\python.exe -m pytest     # 39 tests
-cd frontend; npm test                                  # 50 tests
+cd backend;  .\.venv\Scripts\python.exe -m pytest     # 47 tests
+cd frontend; npm test                                  # 59 tests
 ```
 
 ## Performance notes

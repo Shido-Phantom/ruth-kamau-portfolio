@@ -162,6 +162,29 @@ describe('Contact', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong');
   });
 
+  it('posts to Netlify Forms when deployed on Netlify', async () => {
+    vi.stubEnv('VITE_CONTACT_MODE', 'netlify');
+    const user = userEvent.setup();
+    const fetchMock = stubFetch(() => Promise.resolve(new Response('', { status: 200 })));
+    render(<Contact profile={portfolio.profile} />);
+    await fill(user, valid);
+    await user.click(screen.getByRole('button', { name: /Send message/ }));
+
+    expect(await screen.findByText(/Your message has been sent/)).toBeInTheDocument();
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe('/');
+    expect(init.headers['Content-Type']).toBe('application/x-www-form-urlencoded');
+    const sent = Object.fromEntries(new URLSearchParams(init.body));
+    expect(sent).toEqual({
+      'form-name': 'contact',
+      name: 'Jane Recruiter',
+      email: 'jane@example.com',
+      subject: '',
+      message: 'We would love to discuss a remote EA role.',
+      website: '',
+    });
+  });
+
   it('disables the button while sending', async () => {
     const user = userEvent.setup();
     let resolve;

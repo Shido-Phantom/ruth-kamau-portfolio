@@ -28,6 +28,14 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Lets Netlify detect the contact form at deploy time; the React form posts to it. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="subject" />
+      <textarea name="message"></textarea>
+      <input type="text" name="website" />
+    </form>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

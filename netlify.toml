@@ -1,0 +1,61 @@
+# Netlify builds and deploys this site straight from GitHub on every push to main.
+# The frontend tests run first, so a failing build is never published.
+
+[build]
+  base = "frontend"
+  command = "npm test && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Contact form posts to Netlify Forms (there is no Flask server on Netlify).
+  VITE_CONTACT_MODE = "netlify"
+
+# The app keeps calling /api/*, so local Flask and Netlify behave the same.
+[[redirects]]
+  from = "/api/portfolio"
+  to = "/data/portfolio.json"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/cv"
+  to = "/cv/Ruth_Kamau_CV.docx"
+  status = 200
+  force = true
+
+# Single-page app: every other path renders index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Vite fingerprints these file names, so they can be cached forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/cv/*"
+  [headers.values]
+    Content-Disposition = "attachment; filename=\"Ruth_Kamau_CV.docx\""
+    Cache-Control = "public, max-age=0, must-revalidate"
