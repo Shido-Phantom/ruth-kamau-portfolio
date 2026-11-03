@@ -1,0 +1,350 @@
+{
+  "profile": {
+    "name": "Ruth Kamau",
+    "title": "Virtual Assistant",
+    "headline": [
+      "Executive & Administrative Support",
+      "Client Service & Travel Coordination"
+    ],
+    "tagline": "I keep inboxes, calendars, travel and clients running smoothly, so you can focus on the work only you can do.",
+    "roles": [
+      "Executive Support",
+      "Inbox & Calendar Management",
+      "Travel Coordination",
+      "Client Service",
+      "Reporting & Data Upkeep"
+    ],
+    "badges": [
+      { "icon": "bi-briefcase", "label": "7+ years experience" },
+      { "icon": "bi-mortarboard-fill", "label": "BBA degree" },
+      { "icon": "bi-shield-lock", "label": "NDA-ready" },
+      { "icon": "bi-globe2", "label": "US EST & EMEA hours" }
+    ],
+    "timeZone": "Africa/Nairobi",
+    "location": "Nairobi, Kenya",
+    "phone": "+254 743 985 328",
+    "email": "ruthwk2@gmail.com",
+    "languages": [
+      { "name": "English", "level": "Fluent" },
+      { "name": "Swahili", "level": "Native" }
+    ],
+    "availability": "Fully remote | Available US EST & EMEA hours",
+    "workSetup": "Dedicated home office, reliable internet, backup power, professional headset.",
+    "summary": "Versatile administrative professional with a Bachelor's degree in Business Administration and 7+ years of front-office, executive and client support experience across Kenya, Jordan and Kuwait, including nearly two years of freelance remote executive support. Skilled in inbox and calendar management, recurring reporting, CRM and database upkeep, travel planning and daily financial reconciliation, with a record of 95% guest satisfaction and error-free request routing. Recent Back-End Web Development training (ALX Africa) adds strong spreadsheet, database and systems skills and makes new tools quick to learn. Trusted with sensitive information under strict confidentiality, with nearly three years of fully remote, self-managed work."
+  },
+  "stats": [
+    { "id": "years", "label": "Years of experience", "value": 7, "suffix": "+", "icon": "bi-briefcase" },
+    { "id": "satisfaction", "label": "Guest satisfaction", "value": 95, "suffix": "%", "icon": "bi-emoji-smile" },
+    { "id": "countries", "label": "Countries worked in", "value": 3, "suffix": "", "icon": "bi-globe-europe-africa" },
+    { "id": "compliance", "label": "Safety compliance", "value": 100, "suffix": "%", "icon": "bi-shield-check" }
+  ],
+  "differentiators": [
+    {
+      "id": "discreet",
+      "icon": "bi-shield-lock",
+      "title": "Discreet & NDA-ready",
+      "text": "Trusted with VIP, guest and client information under strict confidentiality and non-disclosure agreements."
+    },
+    {
+      "id": "time-zones",
+      "icon": "bi-globe2",
+      "title": "Works your hours",
+      "text": "Nearly three years of fully remote, self-managed work, available across US EST and EMEA hours."
+    },
+    {
+      "id": "tech",
+      "icon": "bi-cpu",
+      "title": "Tech-fluent & AI-literate",
+      "text": "Back-End Web Development training (Python, SQL, Git) and AI data annotation experience make new tools quick to learn."
+    },
+    {
+      "id": "international",
+      "icon": "bi-people",
+      "title": "International service",
+      "text": "Seven years supporting executives, VIPs, corporate clients and international guests in Kenya, Jordan and Kuwait."
+    }
+  ],
+  "services": [
+    {
+      "id": "inbox-calendar",
+      "title": "Inbox & Calendar Management",
+      "icon": "bi-envelope-paper",
+      "description": "Inbox triage and drafted replies, plus calendar and meeting coordination across time zones.",
+      "deliverables": ["Prioritised inbox with drafted replies", "Meeting scheduling & agendas", "Notes and action-item follow-up"]
+    },
+    {
+      "id": "travel",
+      "title": "Travel & Itinerary Planning",
+      "icon": "bi-airplane",
+      "description": "Trip planning for executives and VIPs: flights, accommodation, itineraries and vendor bookings.",
+      "deliverables": ["Detailed itineraries", "Hotel & vendor coordination", "VIP logistics and access"]
+    },
+    {
+      "id": "client-support",
+      "title": "Client & Customer Support",
+      "icon": "bi-headset",
+      "description": "Fast, friendly replies by email and chat, with clear escalation so nothing important slips.",
+      "deliverables": ["Email & chat support", "Request routing and escalation", "Calm de-escalation"]
+    },
+    {
+      "id": "reporting",
+      "title": "Reporting & Data Management",
+      "icon": "bi-bar-chart-line",
+      "description": "Recurring reports, CRM and database upkeep, and clean spreadsheets you can rely on.",
+      "deliverables": ["Daily & weekly reports", "CRM and database updates", "SQL and spreadsheet work"]
+    },
+    {
+      "id": "bookkeeping",
+      "title": "Bookkeeping Support",
+      "icon": "bi-receipt",
+      "description": "Daily reconciliation, transaction processing and billing follow-up, including QuickBooks.",
+      "deliverables": ["Account reconciliation", "Billing inquiries", "Discrepancy follow-up"]
+    },
+    {
+      "id": "documents",
+      "title": "Documents & SOPs",
+      "icon": "bi-folder2-open",
+      "description": "Organised files in Google Workspace and Microsoft 365, and clear SOPs for repeatable work.",
+      "deliverables": ["File & folder systems", "SOP creation", "Task and deadline tracking"]
+    }
+  ],
+  "tools": [
+    { "name": "Microsoft 365", "icon": "bi-microsoft" },
+    { "name": "Google Workspace", "icon": "bi-google" },
+    { "name": "Slack", "icon": "bi-slack" },
+    { "name": "Zoom", "icon": "bi-camera-video" },
+    { "name": "Calendly", "icon": "bi-calendar-week" },
+    { "name": "Asana", "icon": "bi-check2-circle" },
+    { "name": "Trello", "icon": "bi-trello" },
+    { "name": "Canva", "icon": "bi-palette" },
+    { "name": "QuickBooks", "icon": "bi-calculator" },
+    { "name": "SQL", "icon": "bi-database" },
+    { "name": "Python", "icon": "bi-filetype-py" },
+    { "name": "Git", "icon": "bi-git" }
+  ],
+  "skills": [
+    {
+      "id": "executive-admin",
+      "category": "Executive & Admin Support",
+      "icon": "bi-calendar-check",
+      "items": [
+        "Inbox management and prioritization",
+        "Calendar and meeting coordination",
+        "Meeting notes and action items",
+        "Task and deadline tracking",
+        "Travel and itinerary planning",
+        "Document and file organization",
+        "SOP creation"
+      ]
+    },
+    {
+      "id": "business-operations",
+      "category": "Business & Operations",
+      "icon": "bi-graph-up-arrow",
+      "items": [
+        "Business administration principles",
+        "Recurring operational reports",
+        "Daily account reconciliation",
+        "POS and cash handling",
+        "Cross-departmental liaison",
+        "De-escalation",
+        "VIP client relations"
+      ]
+    },
+    {
+      "id": "data-tech",
+      "category": "Data & Tech",
+      "icon": "bi-laptop",
+      "items": [
+        "Microsoft 365 (Expert)",
+        "Google Workspace",
+        "Slack",
+        "Zoom",
+        "Calendly",
+        "Asana",
+        "Trello",
+        "Canva",
+        "QuickBooks",
+        "Property Management Systems (PMS)",
+        "POS systems",
+        "Database management (SQL)",
+        "Back-end development fundamentals"
+      ]
+    },
+    {
+      "id": "remote-readiness",
+      "category": "Remote Readiness",
+      "icon": "bi-wifi",
+      "items": [
+        "Self-directed work across time zones",
+        "Digital documentation",
+        "Discretion and confidentiality",
+        "Service request dispatching"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "movenpick",
+      "role": "Guest Services Representative",
+      "company": "Mövenpick Resort & Spa Dead Sea",
+      "location": "Jordan",
+      "country": "Jordan",
+      "mode": "onsite",
+      "start": "2023-03",
+      "end": "2025-02",
+      "impact": ["95% guest satisfaction", "Zero routing errors"],
+      "highlights": [
+        "Handled high-volume email and multi-line phone communications, sorting, prioritizing and drafting responses so leadership dealt only with critical escalations.",
+        "Logged, prioritized and dispatched service requests to the correct departments through the Property Management System (PMS) with zero routing errors.",
+        "Prepared daily operational reports from the PMS and kept guest records in the central database up to date in real time.",
+        "Reconciled daily accounts, processed transactions and resolved billing inquiries, catching and following up on discrepancies before end of day.",
+        "Served as the central liaison between international guests and internal departments, meeting fast-response targets and contributing to a 95% guest satisfaction rating."
+      ]
+    },
+    {
+      "id": "freelance-executive",
+      "role": "Freelance Executive & Client Support Assistant",
+      "company": "Self-employed, International Clients",
+      "location": "Remote",
+      "country": "Remote",
+      "mode": "remote",
+      "start": "2021-06",
+      "end": "2023-02",
+      "impact": ["Multiple clients across time zones", "Confidential work under NDA"],
+      "highlights": [
+        "Provided remote executive and administrative support to multiple clients across time zones, managing inboxes, prioritizing correspondence and drafting responses.",
+        "Coordinated calendars and meetings, prepared agendas, took notes and tracked action items through to completion.",
+        "Answered client and customer inquiries by email and chat, resolving issues directly or escalating to the right contact.",
+        "Kept client documents, files and contact records organized in Google Workspace and Microsoft 365.",
+        "Tracked tasks and deadlines for several clients at once with minimal supervision.",
+        "Handled confidential business information under non-disclosure agreements."
+      ]
+    },
+    {
+      "id": "honey-dough",
+      "role": "Front Desk Receptionist & Administrative Support",
+      "company": "Honey & Dough Gourmet Cafe",
+      "location": "Nairobi, Kenya",
+      "country": "Kenya",
+      "mode": "onsite",
+      "start": "2019-10",
+      "end": "2021-06",
+      "impact": ["Trained new front-of-house staff"],
+      "highlights": [
+        "Handled multi-channel correspondence (email, phone, in person) and digital filing, routing inquiries to the right staff on time.",
+        "Kept digital calendars, reservations and customer database records accurate; organized daily operational logs.",
+        "Processed POS transactions and balanced daily cash drawers in line with data protection and financial protocols.",
+        "Trained and mentored new front-of-house staff on operating standards and customer service."
+      ]
+    },
+    {
+      "id": "ai-annotation",
+      "role": "AI Data Annotation Specialist",
+      "company": "AI Training Platforms (Freelance)",
+      "location": "Remote",
+      "country": "Remote",
+      "mode": "remote",
+      "start": "2018-10",
+      "end": "2019-09",
+      "impact": ["Guideline-precise AI training data"],
+      "highlights": [
+        "Labelled and annotated text, image and data sets to precise project guidelines, with close attention to accuracy and consistency.",
+        "Built a disciplined, self-directed remote work routine, meeting deadlines while working independently."
+      ]
+    },
+    {
+      "id": "wataniya",
+      "role": "Cabin Crew & Safety Liaison",
+      "company": "Wataniya Airways",
+      "location": "Kuwait",
+      "country": "Kuwait",
+      "mode": "onsite",
+      "start": "2018-02",
+      "end": "2018-09",
+      "impact": ["100% safety compliance", "7 international routes"],
+      "highlights": [
+        "Flew international routes (Tbilisi, Baku, Istanbul, Trabzon, Madrid, Kathmandu, Singapore), delivering professional service to diverse international passengers.",
+        "Completed pre-flight documentation and safety checks accurately, maintaining 100% compliance with safety and security protocols.",
+        "Stayed calm in high-pressure situations, prioritizing passenger safety and company procedures."
+      ]
+    },
+    {
+      "id": "courtyard-marriott",
+      "role": "Front Desk Hostess & Events Coordinator",
+      "company": "Courtyard by Marriott Hotel",
+      "location": "Kuwait",
+      "country": "Kuwait",
+      "mode": "onsite",
+      "start": "2015-03",
+      "end": "2018-02",
+      "impact": ["VIP itineraries & credentials"],
+      "highlights": [
+        "Coordinated complex calendars for meeting room bookings, corporate events and holiday functions using digital scheduling tools.",
+        "Oversaw detailed VIP itineraries, reservations, access logs and credential issuance under strict confidentiality and security protocols.",
+        "Acted as central liaison between corporate clients, VIP guests and internal staff.",
+        "Arranged travel and accommodation for staff and VIP guests with external vendors."
+      ]
+    }
+  ],
+  "process": [
+    {
+      "id": "discover",
+      "icon": "bi-chat-dots",
+      "title": "Discovery call",
+      "text": "We talk through your priorities, tools and how you like to communicate."
+    },
+    {
+      "id": "onboard",
+      "icon": "bi-key",
+      "title": "Secure onboarding",
+      "text": "I sign your NDA, get access to the right tools, and we agree on SOPs and check-in times."
+    },
+    {
+      "id": "execute",
+      "icon": "bi-gear-wide-connected",
+      "title": "Daily execution",
+      "text": "I handle your inbox, calendar, travel and requests, tracking every task to completion."
+    },
+    {
+      "id": "report",
+      "icon": "bi-graph-up",
+      "title": "Clear updates",
+      "text": "End-of-day or weekly summaries, so you always know what's done and what's next."
+    }
+  ],
+  "testimonials": [],
+  "education": [
+    {
+      "id": "alx-backend",
+      "title": "Back-End Web Development",
+      "institution": "ALX Africa",
+      "location": "Nairobi, Kenya",
+      "start": "2025-05",
+      "end": "2026-01",
+      "description": "Intensive training in Python, SQL databases, Linux command line, Git and back-end system logic.",
+      "type": "certification"
+    },
+    {
+      "id": "uopeople-bba",
+      "title": "Bachelor of Business Administration (BBA), Online",
+      "institution": "University of the People",
+      "location": "California",
+      "start": "2012",
+      "end": "2016",
+      "description": "",
+      "type": "degree"
+    },
+    {
+      "id": "uthiru-high-school",
+      "title": "High School Diploma",
+      "institution": "Uthiru Girls High School",
+      "location": "Kenya",
+      "start": "",
+      "end": "2011-11",
+      "description": "",
+      "type": "diploma"
+    }
+  ],
+  "messages": []
+}

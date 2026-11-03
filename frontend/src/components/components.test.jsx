@@ -1,0 +1,309 @@
+import { describe, expect, it, vi } from 'vitest';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import Skills from './Skills';
+import Experience from './Experience';
+import Contact from './Contact';
+import Navbar, { SECTION_IDS } from './Navbar';
+import ScrollIndicators from './ScrollIndicators';
+import Services from './Services';
+import Process from './Process';
+import Testimonials from './Testimonials';
+import ToolsMarquee from './ToolsMarquee';
+import RotatingText from './RotatingText';
+import { jsonResponse, portfolio, stubFetch } from '../test/fixtures';
+import { intersect } from '../test/observers';
+
+describe('Skills', () => {
+  it('shows every skill group initially', () => {
+    render(<Skills skills={portfolio.skills} />);
+    expect(screen.getByText('Showing 31 of 31 skills')).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4);
+  });
+
+  it('filters skills after the debounce and highlights matches', async () => {
+    const user = userEvent.setup();
+    render(<Skills skills={portfolio.skills} />);
+    await user.type(screen.getByLabelText('Search skills'), 'asana');
+
+    expect(await screen.findByText('Showing 1 of 31 skills')).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(1);
+    expect(screen.getByText('Asana', { selector: 'mark' })).toBeInTheDocument();
+  });
+
+  it('tells the visitor when nothing matches', async () => {
+    const user = userEvent.setup();
+    render(<Skills skills={portfolio.skills} />);
+    await user.type(screen.getByLabelText('Search skills'), 'zzz');
+    expect(await screen.findByText(/No skills match/)).toHaveTextContent('No skills match “zzz”.');
+  });
+});
+
+describe('Experience', () => {
+  it('lists every role newest first', () => {
+    render(<Experience experience={portfolio.experience} />);
+    const roles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    expect(roles[0]).toBe('Guest Services Representative');
+    expect(roles).toHaveLength(6);
+  });
+
+  it('filters roles by work mode', async () => {
+    const user = userEvent.setup();
+    render(<Experience experience={portfolio.experience} />);
+    const remote = screen.getByRole('button', { name: /^Remote/ });
+    await user.click(remote);
+
+    expect(remote).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+      'Freelance Executive & Client Support Assistant',
+      'AI Data Annotation Specialist',
+    ]);
+  });
+
+  it('expands and collapses extra highlights', async () => {
+    const user = userEvent.setup();
+    render(<Experience experience={portfolio.experience} />);
+    const card = screen.getByRole('heading', { name: 'Guest Services Representative' }).closest('article');
+    expect(within(card).getAllByRole('listitem').filter((li) => li.closest('.highlights'))).toHaveLength(2);
+
+    await user.click(within(card).getByRole('button', { name: /Show 3 more/ }));
+    expect(within(card).getAllByRole('listitem').filter((li) => li.closest('.highlights'))).toHaveLength(5);
+
+    await user.click(within(card).getByRole('button', { name: /Show less/ }));
+    expect(within(card).getAllByRole('listitem').filter((li) => li.closest('.highlights'))).toHaveLength(2);
+  });
+
+  it('shows derived dates and durations', () => {
+    render(<Experience experience={portfolio.experience} />);
+    expect(screen.getByText('Mar 2023 – Feb 2025')).toBeInTheDocument();
+    expect(screen.getByText('8 mos')).toBeInTheDocument();
+  });
+});
+
+describe('Contact', () => {
+  const fill = async (user, values) => {
+    for (const [label, value] of Object.entries(values)) {
+      await user.type(screen.getByLabelText(label), value);
+    }
+  };
+  const valid = {
+    Name: 'Jane Recruiter',
+    Email: 'jane@example.com',
+    'Message': 'We would love to discuss a remote EA role.',
+  };
+
+  it('validates on the client and focuses the first invalid field', async () => {
+    const user = userEvent.setup();
+    const fetchMock = stubFetch();
+    render(<Contact profile={portfolio.profile} />);
+    await user.click(screen.getByRole('button', { name: /Send message/ }));
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(screen.getByText('Please enter your name.')).toBeInTheDocument();
+    expect(screen.getByText('Please enter your email.')).toBeInTheDocument();
+    expect(screen.getByText('Please write a message.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Name')).toHaveFocus();
+    expect(screen.getByLabelText('Name')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('clears a field error as soon as the visitor edits it', async () => {
+    const user = userEvent.setup();
+    stubFetch();
+    render(<Contact profile={portfolio.profile} />);
+    await user.click(screen.getByRole('button', { name: /Send message/ }));
+    await user.type(screen.getByLabelText('Name'), 'J');
+    expect(screen.queryByText('Please enter your name.')).not.toBeInTheDocument();
+    expect(screen.getByText('Please enter your email.')).toBeInTheDocument();
+  });
+
+  it('posts the message and resets the form on success', async () => {
+    const user = userEvent.setup();
+    const fetchMock = stubFetch(() => jsonResponse({ status: 'received', id: 'abc' }, 201));
+    render(<Contact profile={portfolio.profile} />);
+    await fill(user, valid);
+    await user.click(screen.getByRole('button', { name: /Send message/ }));
+
+    expect(await screen.findByText(/Your message has been sent/)).toBeInTheDocument();
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe('/api/messages');
+    expect(init.method).toBe('POST');
+    expect(JSON.parse(init.body)).toEqual({
+      name: 'Jane Recruiter',
+      email: 'jane@example.com',
+      subject: '',
+      message: 'We would love to discuss a remote EA role.',
+      website: '',
+    });
+    expect(screen.getByLabelText('Name')).toHaveValue('');
+  });
+
+  it('shows server validation errors next to the field', async () => {
+    const user = userEvent.setup();
+    stubFetch(() => jsonResponse({ errors: { email: ['Not a valid email address.'] } }, 422));
+    render(<Contact profile={portfolio.profile} />);
+    await fill(user, valid);
+    await user.click(screen.getByRole('button', { name: /Send message/ }));
+
+    expect(await screen.findByText('Not a valid email address.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Email')).toHaveFocus();
+  });
+
+  it.each([
+    ['a server error', () => jsonResponse({}, 500)],
+    ['a network failure', () => Promise.reject(new TypeError('Failed to fetch'))],
+  ])('shows a friendly alert on %s', async (_label, impl) => {
+    const user = userEvent.setup();
+    stubFetch(impl);
+    render(<Contact profile={portfolio.profile} />);
+    await fill(user, valid);
+    await user.click(screen.getByRole('button', { name: /Send message/ }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong');
+  });
+
+  it('disables the button while sending', async () => {
+    const user = userEvent.setup();
+    let resolve;
+    stubFetch(() => new Promise((r) => { resolve = r; }));
+    render(<Contact profile={portfolio.profile} />);
+    await fill(user, valid);
+    await user.click(screen.getByRole('button', { name: /Send message/ }));
+
+    expect(screen.getByRole('button', { name: /Sending/ })).toBeDisabled();
+    await act(async () => resolve(new Response('{}', { status: 201 })));
+    expect(await screen.findByRole('button', { name: /Send message/ })).toBeEnabled();
+  });
+});
+
+describe('Navbar', () => {
+  const renderWithSections = (props = {}) => {
+    const holder = document.createElement('div');
+    holder.innerHTML = SECTION_IDS.map((id) => `<section id="${id}"></section>`).join('');
+    document.body.appendChild(holder);
+    const utils = render(<Navbar name="Ruth Kamau" ready theme="light" onToggleTheme={() => {}} {...props} />);
+    return { ...utils, holder };
+  };
+
+  it('highlights the section crossing the middle of the viewport', () => {
+    const { holder } = renderWithSections();
+    expect(document.querySelector('[aria-current]')).toBeNull();
+
+    intersect(document.getElementById('services'));
+    expect(screen.getByRole('link', { name: 'Services' })).toHaveAttribute('aria-current', 'true');
+
+    intersect(document.getElementById('services'), false);
+    intersect(document.getElementById('skills'));
+    expect(screen.getByRole('link', { name: 'Skills' })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('link', { name: 'Services' })).not.toHaveAttribute('aria-current');
+    holder.remove();
+  });
+
+  it('offers a CV download', () => {
+    const { holder } = renderWithSections();
+    expect(screen.getByRole('link', { name: /CV/ })).toHaveAttribute('href', '/api/cv');
+    holder.remove();
+  });
+
+  it('toggles the mobile menu and closes it on navigation', async () => {
+    const user = userEvent.setup();
+    const { holder } = renderWithSections();
+    const toggler = screen.getByRole('button', { name: 'Toggle navigation' });
+    await user.click(toggler);
+    expect(toggler).toHaveAttribute('aria-expanded', 'true');
+    expect(document.getElementById('main-nav')).toHaveClass('show');
+
+    await user.click(screen.getByRole('link', { name: 'About' }));
+    expect(toggler).toHaveAttribute('aria-expanded', 'false');
+    holder.remove();
+  });
+
+  it('labels the theme toggle with the next theme', () => {
+    const { holder } = renderWithSections({ theme: 'dark' });
+    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument();
+    holder.remove();
+  });
+});
+
+describe('Services, Process & Testimonials', () => {
+  it('renders every service with its deliverables', () => {
+    render(<Services services={portfolio.services} />);
+    const cards = screen.getAllByRole('article');
+    expect(cards).toHaveLength(6);
+    expect(within(cards[1]).getByRole('heading')).toHaveTextContent('Travel & Itinerary Planning');
+    expect(within(cards[1]).getByText('Detailed itineraries')).toBeInTheDocument();
+  });
+
+  it('numbers the process steps for sighted and screen-reader users', () => {
+    render(<Process steps={portfolio.process} />);
+    const steps = screen.getAllByRole('listitem');
+    expect(steps).toHaveLength(4);
+    expect(within(steps[0]).getByText('01')).toBeInTheDocument();
+    expect(within(steps[3]).getByRole('heading')).toHaveTextContent('Step 4: Clear updates');
+  });
+
+  it('hides the testimonials section until real testimonials exist', () => {
+    const { container, rerender } = render(<Testimonials testimonials={[]} />);
+    expect(container).toBeEmptyDOMElement();
+
+    rerender(
+      <Testimonials
+        testimonials={[{ id: 't1', quote: 'Ruth is superb.', name: 'A. Client', role: 'CEO', company: 'Acme' }]}
+      />,
+    );
+    expect(screen.getByText('Ruth is superb.')).toBeInTheDocument();
+    expect(screen.getByText('CEO, Acme')).toBeInTheDocument();
+  });
+});
+
+describe('ToolsMarquee', () => {
+  it('duplicates the list for the loop but hides the copy from assistive tech', () => {
+    render(<ToolsMarquee tools={portfolio.tools} />);
+    expect(screen.getAllByRole('listitem')).toHaveLength(portfolio.tools.length);
+    expect(document.querySelectorAll('.marquee__item')).toHaveLength(portfolio.tools.length * 2);
+  });
+});
+
+describe('RotatingText', () => {
+  it('cycles through roles with direct DOM writes and exposes all roles to screen readers', () => {
+    vi.useFakeTimers();
+    try {
+      const roles = ['Executive Support', 'Travel Coordination'];
+      render(<RotatingText items={roles} interval={1000} />);
+      const word = screen.getByTestId('rotator');
+      expect(word).toHaveTextContent('Executive Support');
+      expect(screen.getByText('Executive Support, Travel Coordination')).toHaveClass('visually-hidden');
+
+      act(() => vi.advanceTimersByTime(1000));
+      expect(word).toHaveClass('is-leaving');
+      act(() => vi.advanceTimersByTime(300));
+      expect(word).toHaveTextContent('Travel Coordination');
+      expect(word).not.toHaveClass('is-leaving');
+
+      act(() => vi.advanceTimersByTime(1300));
+      expect(word).toHaveTextContent('Executive Support');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('ScrollIndicators', () => {
+  it('updates progress and back-to-top via direct DOM writes', async () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: window.innerHeight + 2000 });
+    render(<ScrollIndicators />);
+    const bar = screen.getByTestId('scroll-bar');
+    const top = screen.getByRole('link', { name: 'Back to top', hidden: true });
+    expect(top).not.toHaveClass('is-visible');
+
+    window.scrollY = 1000;
+    window.dispatchEvent(new Event('scroll'));
+    await waitFor(() => expect(bar.style.transform).toBe('scaleX(0.5)'));
+    expect(top).toHaveClass('is-visible');
+    expect(top).toHaveAttribute('tabindex', '0');
+
+    window.scrollY = 0;
+    window.dispatchEvent(new Event('scroll'));
+    await waitFor(() => expect(bar.style.transform).toBe('scaleX(0)'));
+    expect(top).not.toHaveClass('is-visible');
+    delete document.documentElement.scrollHeight;
+  });
+});

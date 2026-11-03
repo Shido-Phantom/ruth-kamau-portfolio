@@ -1,0 +1,141 @@
+from marshmallow import Schema, ValidationError, fields, pre_load, validate
+
+PERIOD = validate.Regexp(r"^(\d{4}(-(0[1-9]|1[0-2]))?)?$", error="Use YYYY or YYYY-MM.")
+ICON = validate.Regexp(r"^bi-[a-z0-9-]+$", error="Use a Bootstrap Icons class.")
+
+
+class LanguageSchema(Schema):
+    name = fields.String(required=True)
+    level = fields.String(required=True)
+
+
+class BadgeSchema(Schema):
+    icon = fields.String(required=True, validate=ICON)
+    label = fields.String(required=True)
+
+
+class ProfileSchema(Schema):
+    name = fields.String(required=True, validate=validate.Length(min=1))
+    title = fields.String(required=True)
+    headline = fields.List(fields.String(), required=True)
+    tagline = fields.String(required=True)
+    roles = fields.List(fields.String(), required=True, validate=validate.Length(min=1))
+    badges = fields.List(fields.Nested(BadgeSchema), required=True)
+    timeZone = fields.String(required=True)
+    location = fields.String(required=True)
+    phone = fields.String(required=True)
+    email = fields.Email(required=True)
+    languages = fields.List(fields.Nested(LanguageSchema), required=True)
+    availability = fields.String(required=True)
+    workSetup = fields.String(required=True)
+    summary = fields.String(required=True)
+
+
+class StatSchema(Schema):
+    id = fields.String(required=True)
+    label = fields.String(required=True)
+    value = fields.Integer(required=True, validate=validate.Range(min=0))
+    suffix = fields.String(required=True)
+    icon = fields.String(required=True, validate=ICON)
+
+
+class SkillGroupSchema(Schema):
+    id = fields.String(required=True)
+    category = fields.String(required=True)
+    icon = fields.String(required=True, validate=ICON)
+    items = fields.List(fields.String(), required=True, validate=validate.Length(min=1))
+
+
+class ExperienceSchema(Schema):
+    id = fields.String(required=True)
+    role = fields.String(required=True)
+    company = fields.String(required=True)
+    location = fields.String(required=True)
+    country = fields.String(required=True)
+    mode = fields.String(required=True, validate=validate.OneOf(["remote", "onsite"]))
+    start = fields.String(required=True, validate=PERIOD)
+    end = fields.String(required=True, validate=PERIOD)
+    impact = fields.List(fields.String(), required=True)
+    highlights = fields.List(fields.String(), required=True)
+
+
+class ServiceSchema(Schema):
+    id = fields.String(required=True)
+    title = fields.String(required=True)
+    icon = fields.String(required=True, validate=ICON)
+    description = fields.String(required=True)
+    deliverables = fields.List(fields.String(), required=True)
+
+
+class ToolSchema(Schema):
+    name = fields.String(required=True)
+    icon = fields.String(required=True, validate=ICON)
+
+
+class CardSchema(Schema):
+    id = fields.String(required=True)
+    icon = fields.String(required=True, validate=ICON)
+    title = fields.String(required=True)
+    text = fields.String(required=True)
+
+
+class TestimonialSchema(Schema):
+    id = fields.String(required=True)
+    quote = fields.String(required=True)
+    name = fields.String(required=True)
+    role = fields.String(required=True)
+    company = fields.String(required=True)
+
+
+class EducationSchema(Schema):
+    id = fields.String(required=True)
+    title = fields.String(required=True)
+    institution = fields.String(required=True)
+    location = fields.String(required=True)
+    start = fields.String(required=True, validate=PERIOD)
+    end = fields.String(required=True, validate=PERIOD)
+    description = fields.String(required=True)
+    type = fields.String(required=True, validate=validate.OneOf(["certification", "degree", "diploma"]))
+
+
+class StoredMessageSchema(Schema):
+    id = fields.String(required=True)
+    name = fields.String(required=True)
+    email = fields.Email(required=True)
+    subject = fields.String(required=True)
+    message = fields.String(required=True)
+    createdAt = fields.String(required=True)
+
+
+class PortfolioSchema(Schema):
+    profile = fields.Nested(ProfileSchema, required=True)
+    stats = fields.List(fields.Nested(StatSchema), required=True)
+    differentiators = fields.List(fields.Nested(CardSchema), required=True)
+    services = fields.List(fields.Nested(ServiceSchema), required=True)
+    tools = fields.List(fields.Nested(ToolSchema), required=True)
+    skills = fields.List(fields.Nested(SkillGroupSchema), required=True)
+    experience = fields.List(fields.Nested(ExperienceSchema), required=True)
+    process = fields.List(fields.Nested(CardSchema), required=True)
+    education = fields.List(fields.Nested(EducationSchema), required=True)
+    testimonials = fields.List(fields.Nested(TestimonialSchema), required=True)
+    messages = fields.List(fields.Nested(StoredMessageSchema), required=True)
+
+
+class MessageSchema(Schema):
+    name = fields.String(required=True, validate=validate.Length(min=2, max=100))
+    email = fields.Email(required=True, validate=validate.Length(max=254))
+    subject = fields.String(load_default="", validate=validate.Length(max=150))
+    message = fields.String(required=True, validate=validate.Length(min=10, max=5000))
+    website = fields.String(load_default="", load_only=True)
+
+    @pre_load
+    def strip_strings(self, data, **kwargs):
+        if not isinstance(data, dict):
+            return data
+        return {k: v.strip() if isinstance(v, str) else v for k, v in data.items()}
+
+
+def validate_db(data):
+    errors = PortfolioSchema().validate(data)
+    if errors:
+        raise ValidationError(errors)

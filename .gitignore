@@ -1,0 +1,21 @@
+# Dependencies & builds
+node_modules/
+frontend/dist/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Temp files from atomic db.json writes
+.db-*.json
+
+# Environment & editor
+.env
+.env.*
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
