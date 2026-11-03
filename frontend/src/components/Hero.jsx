@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { useParallax } from '../hooks/useParallax';
 import { useReveal } from '../hooks/useReveal';
 import { useTilt } from '../hooks/useTilt';
 import { CV_URL } from '../lib/api';
@@ -6,7 +7,14 @@ import { initials } from '../lib/format';
 import LocalTime from './LocalTime';
 import RotatingText from './RotatingText';
 
+const FLOATING_3D = [
+  { src: '/images/3d/envelope.webp', className: 'hero-3d--a', depth: 26 },
+  { src: '/images/3d/calendar.webp', className: 'hero-3d--b', depth: -20 },
+  { src: '/images/3d/briefcase.webp', className: 'hero-3d--c', depth: 14 },
+];
+
 function Hero({ profile, stats }) {
+  const parallaxRef = useParallax();
   const revealRef = useReveal();
   const tiltRef = useTilt();
   const firstName = profile.name.split(' ')[0];
@@ -15,7 +23,7 @@ function Hero({ profile, stats }) {
   const years = stats.find((s) => s.id === 'years');
 
   return (
-    <section id="home" className="hero" aria-labelledby="home-title">
+    <section ref={parallaxRef} id="home" className="hero" aria-labelledby="home-title">
       <div className="hero__grid" aria-hidden="true" />
       <div ref={revealRef} className="container position-relative reveal">
         <div className="row align-items-center g-4 g-lg-5">
@@ -65,6 +73,11 @@ function Hero({ profile, stats }) {
 
           <div className="col-lg-5">
             <div className="hero-card-wrap">
+              {FLOATING_3D.map((obj) => (
+                <span key={obj.src} className={`hero-3d ${obj.className}`} style={{ '--depth': obj.depth }} aria-hidden="true">
+                  <img src={obj.src} alt="" width="160" height="160" decoding="async" />
+                </span>
+              ))}
               {satisfaction && (
                 <div className="float-chip float-chip--tl" aria-hidden="true">
                   <i className="bi bi-emoji-smile" />
@@ -75,9 +88,20 @@ function Hero({ profile, stats }) {
               )}
               <div ref={tiltRef} className="hero-card">
                 <div className="hero-card__inner text-center">
-                  <div className="avatar mx-auto mb-3" aria-hidden="true">
-                    <span>{initials(profile.name)}</span>
-                  </div>
+                  {profile.photo ? (
+                    <img
+                      className="avatar avatar--photo mx-auto mb-3"
+                      src={profile.photo.src}
+                      alt={profile.photo.alt}
+                      width="240"
+                      height="240"
+                      fetchPriority="high"
+                    />
+                  ) : (
+                    <div className="avatar mx-auto mb-3" aria-hidden="true">
+                      <span>{initials(profile.name)}</span>
+                    </div>
+                  )}
                   <h2 className="h4 fw-bold mb-1 font-display">{profile.name}</h2>
                   <p className="text-body-secondary mb-1">{profile.title}</p>
                   <p className="small text-body-secondary mb-4">

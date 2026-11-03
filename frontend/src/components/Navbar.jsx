@@ -10,10 +10,12 @@ export const NAV_LINKS = [
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ];
-export const SECTION_IDS = ['home', ...NAV_LINKS.map((l) => l.id)];
+export const SECTION_IDS = ['home', 'about', 'services', 'experience', 'places', 'skills', 'process', 'education', 'contact'];
+const NAV_ALIASES = { places: 'experience' };
 
 export default function Navbar({ name, ready, theme, onToggleTheme }) {
-  const active = useActiveSection(SECTION_IDS, ready);
+  const current = useActiveSection(SECTION_IDS, ready);
+  const active = NAV_ALIASES[current] ?? current;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const nextTheme = theme === 'dark' ? 'light' : 'dark';

@@ -47,6 +47,12 @@ Set `DB_PATH` to point the API at a different database file, for example a scrat
 
 Edit `db.json` directly. The API picks up changes on the next request, with no restart needed. Each experience needs `mode` set to `remote` or `onsite`, dates in `YYYY` or `YYYY-MM` form, and an `impact` list (it can be empty). Icons are [Bootstrap Icons](https://icons.getbootstrap.com/) class names, for example `bi-airplane`.
 
+**Images:** all images live in `frontend/public/images/`, and `db.json` refers to them as `/images/...` paths.
+- Photos are CC0 or public domain. The 3D icons are Microsoft Fluent Emoji (MIT). Sources and licences are in `frontend/public/images/CREDITS.md`.
+- Every image needs `alt` text, and the backend refuses to start if a path is invalid.
+- **Ruth's headshot:** save a square photo (about 800×800) as `frontend/public/images/ruth.webp`, then set `"photo": { "src": "/images/ruth.webp", "alt": "Ruth Kamau" }` in `profile`. Until then the hero shows her initials. Never use a stock face in its place.
+- **Social preview:** `frontend/public/og-image.jpg` (1200×630). Once the site has a domain, change `og:image` in `frontend/index.html` to the full `https://…/og-image.jpg` URL, because some platforms ignore relative paths.
+
 **Testimonials:** the section stays hidden until `testimonials` has entries. Add only real, permission-granted quotes:
 
 ```json
@@ -55,7 +61,11 @@ Edit `db.json` directly. The API picks up changes on the next request, with no r
 
 ## Design
 
-- **Palette:** royal violet `#3b2a8c` and gold `#b8892a` on ivory in light mode. In dark mode, gold `#e5c36a` is the primary colour on midnight navy `#060a1c`. The contact section and footer always use the dark navy band.
+- **Palette:** black → luminous green → gold.
+  - **Light mode:** the page sits on a soft mint → ivory → champagne gradient. Ruth's name runs black `#050505` → green `#14d272` → gold `#c9a227`.
+  - **Dark mode:** true black with green and gold glows. The name gradient starts from pale mint instead of black so it stays visible.
+  - **Buttons and active filters:** a green → gold gradient fill that slides on hover.
+  - **Contact section and footer:** always use the black band.
 - **Type:** Playfair Display for headings and Inter for body text, both self-hosted through Fontsource.
 - **Motion:** sections rise in and their children follow one after another. Timeline items slide in, skill chips pop in, and icons "bop" with a spring bounce on hover. Cards lift with a gold spotlight border that follows the cursor. Buttons shine on hover, and the hero card tilts toward the cursor inside a spinning gold border. The roles under the name rotate, and the tools strip scrolls continuously.
 - **Reduced motion:** every animation is switched off when the visitor's system asks for reduced motion.

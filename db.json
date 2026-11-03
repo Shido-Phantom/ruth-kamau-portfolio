@@ -21,6 +21,11 @@
       { "icon": "bi-globe2", "label": "US EST & EMEA hours" }
     ],
     "timeZone": "Africa/Nairobi",
+    "photo": null,
+    "workSetupImage": {
+      "src": "/images/about/remote-office.webp",
+      "alt": "A bright home office: white desk with a laptop, desk lamp and globe in front of a large window"
+    },
     "location": "Nairobi, Kenya",
     "phone": "+254 743 985 328",
     "email": "ruthwk2@gmail.com",
@@ -68,42 +73,48 @@
     {
       "id": "inbox-calendar",
       "title": "Inbox & Calendar Management",
-      "icon": "bi-envelope-paper",
+      "icon3d": "/images/3d/calendar.webp",
+      "image": { "src": "/images/services/inbox-calendar.webp", "alt": "Tidy desk with a monitor, planner, coffee cup and plants" },
       "description": "Inbox triage and drafted replies, plus calendar and meeting coordination across time zones.",
       "deliverables": ["Prioritised inbox with drafted replies", "Meeting scheduling & agendas", "Notes and action-item follow-up"]
     },
     {
       "id": "travel",
       "title": "Travel & Itinerary Planning",
-      "icon": "bi-airplane",
+      "icon3d": "/images/3d/airplane.webp",
+      "image": { "src": "/images/services/travel.webp", "alt": "Bright modern transit terminal with travellers and luggage" },
       "description": "Trip planning for executives and VIPs: flights, accommodation, itineraries and vendor bookings.",
       "deliverables": ["Detailed itineraries", "Hotel & vendor coordination", "VIP logistics and access"]
     },
     {
       "id": "client-support",
       "title": "Client & Customer Support",
-      "icon": "bi-headset",
+      "icon3d": "/images/3d/headphone.webp",
+      "image": { "src": "/images/services/client-support.webp", "alt": "Black over-ear headset on a white surface" },
       "description": "Fast, friendly replies by email and chat, with clear escalation so nothing important slips.",
       "deliverables": ["Email & chat support", "Request routing and escalation", "Calm de-escalation"]
     },
     {
       "id": "reporting",
       "title": "Reporting & Data Management",
-      "icon": "bi-bar-chart-line",
+      "icon3d": "/images/3d/bar-chart.webp",
+      "image": { "src": "/images/services/reporting.webp", "alt": "Laptop screen showing line and pie charts" },
       "description": "Recurring reports, CRM and database upkeep, and clean spreadsheets you can rely on.",
       "deliverables": ["Daily & weekly reports", "CRM and database updates", "SQL and spreadsheet work"]
     },
     {
       "id": "bookkeeping",
       "title": "Bookkeeping Support",
-      "icon": "bi-receipt",
+      "icon3d": "/images/3d/abacus.webp",
+      "image": { "src": "/images/services/bookkeeping.webp", "alt": "Calculator, pencil and sticky note on a desk" },
       "description": "Daily reconciliation, transaction processing and billing follow-up, including QuickBooks.",
       "deliverables": ["Account reconciliation", "Billing inquiries", "Discrepancy follow-up"]
     },
     {
       "id": "documents",
       "title": "Documents & SOPs",
-      "icon": "bi-folder2-open",
+      "icon3d": "/images/3d/file-folder.webp",
+      "image": { "src": "/images/services/documents.webp", "alt": "Open lined notebook with a pen on a dark wooden desk" },
       "description": "Organised files in Google Workspace and Microsoft 365, and clear SOPs for repeatable work.",
       "deliverables": ["File & folder systems", "SOP creation", "Task and deadline tracking"]
     }
@@ -285,6 +296,26 @@
         "Acted as central liaison between corporate clients, VIP guests and internal staff.",
         "Arranged travel and accommodation for staff and VIP guests with external vendors."
       ]
+    }
+  ],
+  "places": [
+    {
+      "id": "kenya",
+      "country": "Kenya",
+      "city": "Nairobi · current home base",
+      "image": { "src": "/images/places/kenya.webp", "alt": "Nairobi city skyline at dusk" }
+    },
+    {
+      "id": "jordan",
+      "country": "Jordan",
+      "city": "Dead Sea",
+      "image": { "src": "/images/places/jordan.webp", "alt": "The Dead Sea and the hills beyond it under a hazy sky" }
+    },
+    {
+      "id": "kuwait",
+      "country": "Kuwait",
+      "city": "Kuwait City",
+      "image": { "src": "/images/places/kuwait.webp", "alt": "Kuwait City skyline seen across the water" }
     }
   ],
   "process": [

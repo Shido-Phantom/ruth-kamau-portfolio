@@ -2,6 +2,15 @@ from marshmallow import Schema, ValidationError, fields, pre_load, validate
 
 PERIOD = validate.Regexp(r"^(\d{4}(-(0[1-9]|1[0-2]))?)?$", error="Use YYYY or YYYY-MM.")
 ICON = validate.Regexp(r"^bi-[a-z0-9-]+$", error="Use a Bootstrap Icons class.")
+IMAGE_PATH = validate.Regexp(
+    r"^/images/[a-z0-9_-]+(/[a-z0-9_-]+)*\.(webp|jpg|jpeg|png)$",
+    error="Use a path under /images/ (frontend/public/images).",
+)
+
+
+class ImageSchema(Schema):
+    src = fields.String(required=True, validate=IMAGE_PATH)
+    alt = fields.String(required=True, validate=validate.Length(min=1))
 
 
 class LanguageSchema(Schema):
@@ -22,6 +31,8 @@ class ProfileSchema(Schema):
     roles = fields.List(fields.String(), required=True, validate=validate.Length(min=1))
     badges = fields.List(fields.Nested(BadgeSchema), required=True)
     timeZone = fields.String(required=True)
+    photo = fields.Nested(ImageSchema, required=True, allow_none=True)
+    workSetupImage = fields.Nested(ImageSchema, required=True)
     location = fields.String(required=True)
     phone = fields.String(required=True)
     email = fields.Email(required=True)
@@ -62,9 +73,17 @@ class ExperienceSchema(Schema):
 class ServiceSchema(Schema):
     id = fields.String(required=True)
     title = fields.String(required=True)
-    icon = fields.String(required=True, validate=ICON)
+    icon3d = fields.String(required=True, validate=IMAGE_PATH)
+    image = fields.Nested(ImageSchema, required=True)
     description = fields.String(required=True)
     deliverables = fields.List(fields.String(), required=True)
+
+
+class PlaceSchema(Schema):
+    id = fields.String(required=True)
+    country = fields.String(required=True)
+    city = fields.String(required=True)
+    image = fields.Nested(ImageSchema, required=True)
 
 
 class ToolSchema(Schema):
@@ -115,6 +134,7 @@ class PortfolioSchema(Schema):
     tools = fields.List(fields.Nested(ToolSchema), required=True)
     skills = fields.List(fields.Nested(SkillGroupSchema), required=True)
     experience = fields.List(fields.Nested(ExperienceSchema), required=True)
+    places = fields.List(fields.Nested(PlaceSchema), required=True)
     process = fields.List(fields.Nested(CardSchema), required=True)
     education = fields.List(fields.Nested(EducationSchema), required=True)
     testimonials = fields.List(fields.Nested(TestimonialSchema), required=True)

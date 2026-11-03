@@ -13,7 +13,8 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent("Hi, I'm Ruth Kamau");
     expect(fetchMock.mock.calls[0][0]).toBe('/api/portfolio');
 
-    for (const id of ['home', 'about', 'services', 'experience', 'skills', 'process', 'education', 'contact']) {
+    expect(screen.getByRole('img', { name: /bright home office/ })).toBeInTheDocument();
+    for (const id of ['home', 'about', 'services', 'experience', 'places', 'skills', 'process', 'education', 'contact']) {
       expect(document.getElementById(id)).toBeInTheDocument();
     }
     expect(document.getElementById('testimonials')).toBeNull();
@@ -25,7 +26,7 @@ describe('App', () => {
     expect(document.getElementById('contact')).toHaveAttribute('data-bs-theme', 'dark');
     expect(screen.getByText('Back-End Web Development')).toBeInTheDocument();
     expect(screen.getAllByText('ruthwk2@gmail.com').length).toBeGreaterThan(0);
-    expect(document.title).toBe('Ruth Kamau | Virtual Assistant');
+    await waitFor(() => expect(document.title).toBe('Ruth Kamau | Virtual Assistant'));
   });
 
   it('scrolls to the section in the URL hash once content has loaded', async () => {

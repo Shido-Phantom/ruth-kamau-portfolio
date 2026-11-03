@@ -4,6 +4,7 @@ import { buildSkillIndex, searchSkills } from './skills';
 import { ALL, buildExperienceIndex } from './experience';
 import { firstErrors, validateMessage } from './validation';
 import { formatTime, msUntilNextMinute } from './time';
+import { buildPlaces } from './places';
 import { portfolio } from '../test/fixtures';
 
 describe('format', () => {
@@ -117,6 +118,35 @@ describe('experience index', () => {
     expect(first.period).toBe('Mar 2023 – Feb 2025');
     expect(first.duration).toBe('2 yrs');
     expect(buckets.get('country:Jordan')[0]).toBe(first);
+  });
+});
+
+describe('places', () => {
+  const places = buildPlaces(portfolio.places, portfolio.experience);
+
+  it('derives years and on-site roles per country from experience', () => {
+    expect(places.map((p) => [p.country, p.years, p.roles.map((r) => r.id)])).toEqual([
+      ['Kenya', '2019 – 2021', ['honey-dough']],
+      ['Jordan', '2023 – 2025', ['movenpick']],
+      ['Kuwait', '2015 – 2018', ['wataniya', 'courtyard-marriott']],
+    ]);
+  });
+
+  it('ignores remote work and drops places with no matching roles', () => {
+    const result = buildPlaces(
+      [...portfolio.places, { id: 'x', country: 'Nowhere', city: '', image: { src: '/images/x.webp', alt: 'x' } }],
+      portfolio.experience,
+    );
+    expect(result.map((p) => p.country)).toEqual(['Kenya', 'Jordan', 'Kuwait']);
+    expect(result.flatMap((p) => p.roles).some((r) => r.id === 'freelance-executive')).toBe(false);
+  });
+
+  it('shows a single year when a stint starts and ends in the same year', () => {
+    const [p] = buildPlaces(
+      [{ id: 'k', country: 'Kuwait', city: '', image: { src: '/images/x.webp', alt: 'x' } }],
+      portfolio.experience.filter((e) => e.id === 'wataniya'),
+    );
+    expect(p.years).toBe('2018');
   });
 });
 

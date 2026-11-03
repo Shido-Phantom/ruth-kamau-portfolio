@@ -6,6 +6,7 @@ import ToolsMarquee from './components/ToolsMarquee';
 import About from './components/About';
 import Services from './components/Services';
 import Experience from './components/Experience';
+import Places from './components/Places';
 import Skills from './components/Skills';
 import Process from './components/Process';
 import Education from './components/Education';
@@ -69,6 +70,7 @@ export default function App() {
             <About profile={data.profile} stats={data.stats} differentiators={data.differentiators} />
             <Services services={data.services} />
             <Experience experience={data.experience} />
+            <Places places={data.places} experience={data.experience} />
             <Skills skills={data.skills} />
             <Process steps={data.process} />
             <Education education={data.education} />

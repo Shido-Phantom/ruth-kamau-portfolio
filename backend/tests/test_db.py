@@ -38,9 +38,41 @@ def test_db_json_holds_portfolio_sections():
     assert data["profile"]["timeZone"] == "Africa/Nairobi"
 
 
+def _image_paths(data):
+    profile = data["profile"]
+    yield profile["workSetupImage"]["src"]
+    if profile["photo"]:
+        yield profile["photo"]["src"]
+    for service in data["services"]:
+        yield service["image"]["src"]
+        yield service["icon3d"]
+    for place in data["places"]:
+        yield place["image"]["src"]
+
+
+def test_every_referenced_image_exists_in_frontend_public():
+    data = json.loads(REAL_DB.read_text(encoding="utf-8"))
+    public = REAL_DB.parent / "frontend" / "public"
+    missing = [p for p in _image_paths(data) if not (public / p.lstrip("/")).is_file()]
+    assert missing == []
+
+
+def test_every_image_has_alt_text_and_no_stock_headshot():
+    data = json.loads(REAL_DB.read_text(encoding="utf-8"))
+    assert data["profile"]["photo"] is None
+    images = [data["profile"]["workSetupImage"], *(s["image"] for s in data["services"]), *(p["image"] for p in data["places"])]
+    assert all(img["alt"].strip() for img in images)
+
+
+def test_places_match_on_site_experience_countries():
+    data = json.loads(REAL_DB.read_text(encoding="utf-8"))
+    onsite = {e["country"] for e in data["experience"] if e["mode"] == "onsite"}
+    assert {p["country"] for p in data["places"]} == onsite
+
+
 def test_ids_are_unique_per_collection():
     data = json.loads(REAL_DB.read_text(encoding="utf-8"))
-    for key in ("stats", "differentiators", "services", "skills", "experience", "process", "education", "testimonials"):
+    for key in ("stats", "differentiators", "services", "skills", "experience", "places", "process", "education", "testimonials"):
         ids = [item["id"] for item in data[key]]
         assert len(ids) == len(set(ids)), key
 
@@ -65,6 +97,11 @@ def test_experience_is_newest_first_and_periods_ordered():
         lambda d: d["experience"][0].pop("impact"),
         lambda d: d["profile"].update(roles=[]),
         lambda d: d["testimonials"].append({"quote": "Great"}),
+        lambda d: d["services"][0]["image"].update(src="https://example.com/x.jpg"),
+        lambda d: d["services"][0]["image"].update(alt=""),
+        lambda d: d["services"][0].update(icon3d="/images/../db.json"),
+        lambda d: d["profile"].update(photo={"src": "/images/me.webp"}),
+        lambda d: d.pop("places"),
     ],
 )
 def test_invalid_db_is_rejected_at_startup(db_path, tmp_path, mutate):

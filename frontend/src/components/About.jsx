@@ -61,19 +61,28 @@ function About({ profile, stats, differentiators }) {
       icon="bi-person-badge"
     >
       <div className="row g-4 g-lg-5 align-items-center mb-5">
-        <div className="col-lg-7">
-          <p className="about-summary mb-4">{profile.summary}</p>
-          <div className="d-flex align-items-start gap-3 work-setup p-3 rounded-4">
-            <span className="icon-tile icon-tile--sm" aria-hidden="true">
-              <i className="bi bi-house-gear-fill" />
-            </span>
-            <div>
-              <h3 className="h6 fw-bold mb-1">Remote work setup</h3>
-              <p className="mb-0 text-body-secondary">{profile.workSetup}</p>
-            </div>
-          </div>
+        <div className="col-lg-6">
+          <figure className="about-photo mb-0">
+            <img
+              className="about-photo__img"
+              src={profile.workSetupImage.src}
+              alt={profile.workSetupImage.alt}
+              width="960"
+              height="720"
+              loading="lazy"
+              decoding="async"
+            />
+            <img className="about-photo__3d" src="/images/3d/laptop.webp" alt="" aria-hidden="true" width="96" height="96" loading="lazy" decoding="async" />
+            <figcaption className="about-photo__caption">
+              <i className="bi bi-house-gear-fill" aria-hidden="true" />
+              <span>
+                <strong>Remote work setup</strong> · {profile.workSetup}
+              </span>
+            </figcaption>
+          </figure>
         </div>
-        <div className="col-lg-5">
+        <div className="col-lg-6">
+          <p className="about-summary mb-4">{profile.summary}</p>
           <div className="row g-3 stagger">
             {stats.map((stat, i) => (
               <div className="col-6" key={stat.id} style={{ '--i': i }}>

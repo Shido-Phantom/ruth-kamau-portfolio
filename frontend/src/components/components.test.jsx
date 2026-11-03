@@ -10,6 +10,8 @@ import Services from './Services';
 import Process from './Process';
 import Testimonials from './Testimonials';
 import ToolsMarquee from './ToolsMarquee';
+import Places from './Places';
+import Hero from './Hero';
 import RotatingText from './RotatingText';
 import { jsonResponse, portfolio, stubFetch } from '../test/fixtures';
 import { intersect } from '../test/observers';
@@ -197,6 +199,17 @@ describe('Navbar', () => {
     holder.remove();
   });
 
+  it('highlights Experience inside "Where I\'ve worked" and nothing in unlisted sections', () => {
+    const { holder } = renderWithSections();
+    intersect(document.getElementById('places'));
+    expect(screen.getByRole('link', { name: 'Experience' })).toHaveAttribute('aria-current', 'true');
+
+    intersect(document.getElementById('places'), false);
+    intersect(document.getElementById('process'));
+    expect(document.querySelector('.nav-link[aria-current]')).toBeNull();
+    holder.remove();
+  });
+
   it('offers a CV download', () => {
     const { holder } = renderWithSections();
     expect(screen.getByRole('link', { name: /CV/ })).toHaveAttribute('href', '/api/cv');
@@ -232,6 +245,20 @@ describe('Services, Process & Testimonials', () => {
     expect(within(cards[1]).getByText('Detailed itineraries')).toBeInTheDocument();
   });
 
+  it('gives each service a lazy-loaded photo with alt text and a decorative 3D icon', () => {
+    render(<Services services={portfolio.services} />);
+    const photos = screen.getAllByRole('img');
+    expect(photos).toHaveLength(6);
+    for (const img of photos) {
+      expect(img.getAttribute('alt')).not.toBe('');
+      expect(img).toHaveAttribute('loading', 'lazy');
+      expect(img).toHaveAttribute('width', '800');
+    }
+    const icons = document.querySelectorAll('.service-card__icon3d');
+    expect(icons).toHaveLength(6);
+    for (const icon of icons) expect(icon).toHaveAttribute('alt', '');
+  });
+
   it('numbers the process steps for sighted and screen-reader users', () => {
     render(<Process steps={portfolio.process} />);
     const steps = screen.getAllByRole('listitem');
@@ -251,6 +278,32 @@ describe('Services, Process & Testimonials', () => {
     );
     expect(screen.getByText('Ruth is superb.')).toBeInTheDocument();
     expect(screen.getByText('CEO, Acme')).toBeInTheDocument();
+  });
+});
+
+describe('Places', () => {
+  it('renders a photo card per country with derived years and roles', () => {
+    render(<Places places={portfolio.places} experience={portfolio.experience} />);
+    const cards = screen.getAllByRole('article');
+    expect(cards.map((c) => within(c).getByRole('heading').textContent)).toEqual(['Kenya', 'Jordan', 'Kuwait']);
+    expect(within(cards[2]).getByText('2015 – 2018')).toBeInTheDocument();
+    expect(within(cards[2]).getByText('Cabin Crew & Safety Liaison')).toBeInTheDocument();
+    expect(within(cards[1]).getByRole('img')).toHaveAttribute('alt', 'The Dead Sea and the hills beyond it under a hazy sky');
+    expect(document.getElementById('places')).toHaveAttribute('data-bs-theme', 'dark');
+  });
+});
+
+describe('Hero portrait', () => {
+  it('shows initials while no real headshot is set', () => {
+    render(<Hero profile={portfolio.profile} stats={portfolio.stats} />);
+    expect(screen.getAllByText('RK').length).toBeGreaterThan(0);
+    expect(screen.queryByRole('img', { name: /Ruth/ })).toBeNull();
+  });
+
+  it('shows the headshot once one is added to db.json', () => {
+    const profile = { ...portfolio.profile, photo: { src: '/images/ruth.webp', alt: 'Ruth Kamau smiling at her desk' } };
+    render(<Hero profile={profile} stats={portfolio.stats} />);
+    expect(screen.getByRole('img', { name: 'Ruth Kamau smiling at her desk' })).toHaveAttribute('src', '/images/ruth.webp');
   });
 });
 
