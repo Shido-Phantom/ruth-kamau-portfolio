@@ -44,7 +44,7 @@ function Places({ places, experience }) {
       id="places"
       eyebrow="Where I've worked"
       title="Three countries, one standard of service"
-      lead="Hospitality, aviation and executive support for international guests, VIPs and corporate clients."
+      lead="Hospitality and executive support for international guests, VIPs and corporate clients."
       icon="bi-globe-europe-africa"
       theme="dark"
       className="section-places"

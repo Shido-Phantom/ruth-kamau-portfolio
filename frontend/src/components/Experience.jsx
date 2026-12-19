@@ -83,7 +83,7 @@ function Experience({ experience }) {
       id="experience"
       eyebrow="Professional experience"
       title="Where I've made an impact"
-      lead="Executive, client and VIP support across hospitality, aviation and remote work."
+      lead="Executive, client and VIP support across hospitality and remote work."
       icon="bi-briefcase"
     >
       <div className="d-flex flex-wrap justify-content-center gap-2 mb-5 filter-bar" role="group" aria-label="Filter experience">

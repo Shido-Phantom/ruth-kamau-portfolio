@@ -99,18 +99,18 @@ describe('experience index', () => {
 
   it('builds filters with counts: all, modes, then countries', () => {
     expect(filters.map((f) => [f.label, f.count])).toEqual([
-      ['All', 7],
+      ['All', 6],
       ['Remote', 3],
-      ['On-site', 4],
+      ['On-site', 3],
       ['Jordan', 1],
       ['Kenya', 1],
-      ['Kuwait', 2],
+      ['Kuwait', 1],
     ]);
   });
 
   it('buckets roles by filter key', () => {
-    expect(buckets.get('mode:remote').map((e) => e.id)).toEqual(['freelance-ea-2026', 'freelance-executive', 'ai-annotation']);
-    expect(buckets.get('country:Kuwait').map((e) => e.id)).toEqual(['wataniya', 'courtyard-marriott']);
+    expect(buckets.get('mode:remote').map((e) => e.id)).toEqual(['freelance-ea-2026', 'freelance-executive', 'ecommerce-support']);
+    expect(buckets.get('country:Kuwait').map((e) => e.id)).toEqual(['courtyard-marriott']);
   });
 
   it('derives period and duration once per role, shared across buckets', () => {
@@ -128,7 +128,7 @@ describe('places', () => {
     expect(places.map((p) => [p.country, p.years, p.roles.map((r) => r.id)])).toEqual([
       ['Kenya', '2019 – 2021', ['honey-dough']],
       ['Jordan', '2023 – 2025', ['movenpick']],
-      ['Kuwait', '2015 – 2018', ['wataniya', 'courtyard-marriott']],
+      ['Kuwait', '2015 – 2018', ['courtyard-marriott']],
     ]);
   });
 
@@ -144,7 +144,7 @@ describe('places', () => {
   it('shows a single year when a stint starts and ends in the same year', () => {
     const [p] = buildPlaces(
       [{ id: 'k', country: 'Kuwait', city: '', image: { src: '/images/x.webp', alt: 'x' } }],
-      portfolio.experience.filter((e) => e.id === 'wataniya'),
+      [{ ...portfolio.experience.find((e) => e.id === 'courtyard-marriott'), start: '2018-02', end: '2018-09' }],
     );
     expect(p.years).toBe('2018');
   });

@@ -46,7 +46,7 @@ describe('Experience', () => {
     render(<Experience experience={portfolio.experience} />);
     const roles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
     expect(roles[0]).toBe('Executive Assistant');
-    expect(roles).toHaveLength(7);
+    expect(roles).toHaveLength(6);
   });
 
   it('filters roles by work mode', async () => {
@@ -59,7 +59,7 @@ describe('Experience', () => {
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
       'Executive Assistant',
       'Executive & Client Support Assistant',
-      'AI Data Annotation Specialist',
+      'E-commerce Customer Support Representative',
     ]);
   });
 
@@ -79,7 +79,7 @@ describe('Experience', () => {
   it('shows derived dates and durations', () => {
     render(<Experience experience={portfolio.experience} />);
     expect(screen.getByText('Mar 2023 – Feb 2025')).toBeInTheDocument();
-    expect(screen.getByText('8 mos')).toBeInTheDocument();
+    expect(screen.getByText('3 yrs')).toBeInTheDocument();
   });
 });
 
@@ -311,7 +311,7 @@ describe('Places', () => {
     const cards = screen.getAllByRole('article');
     expect(cards.map((c) => within(c).getByRole('heading').textContent)).toEqual(['Kenya', 'Jordan', 'Kuwait']);
     expect(within(cards[2]).getByText('2015 – 2018')).toBeInTheDocument();
-    expect(within(cards[2]).getByText('Cabin Crew & Safety Liaison')).toBeInTheDocument();
+    expect(within(cards[2]).getByText('Front Desk Hostess & Events Coordinator')).toBeInTheDocument();
     expect(within(cards[1]).getByRole('img')).toHaveAttribute('alt', 'The Dead Sea and the hills beyond it under a hazy sky');
     expect(document.getElementById('places')).toHaveAttribute('data-bs-theme', 'dark');
   });

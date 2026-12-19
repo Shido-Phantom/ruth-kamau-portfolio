@@ -17,14 +17,14 @@ def test_db_json_holds_cv_content():
     assert data["profile"]["name"] == "Ruth Kamau"
     assert data["profile"]["email"] == "ruthwk2@gmail.com"
     assert [e["company"] for e in data["experience"]] == [
-        "Mövenpick Resort & Spa Dead Sea",
-        "Self-employed, International Clients",
+        "Freelance, International Clients",
+        "5-star resort & spa, Dead Sea",
+        "Freelance, International Clients",
         "Honey & Dough Gourmet Cafe",
-        "AI Training Platforms (Freelance)",
-        "Wataniya Airways",
-        "Courtyard by Marriott Hotel",
+        "Freelance, Online Retail",
+        "International business hotel, Kuwait City",
     ]
-    assert sum(len(g["items"]) for g in data["skills"]) == 31
+    assert sum(len(g["items"]) for g in data["skills"]) == 36
     assert len(data["education"]) == 3
 
 
