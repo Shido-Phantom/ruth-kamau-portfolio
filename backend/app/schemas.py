@@ -145,6 +145,27 @@ class PackagesSchema(Schema):
     extras = fields.List(fields.Nested(CardSchema), required=True)
 
 
+SAMPLE_PDF = validate.Regexp(r"^/samples/[a-z0-9-]+\.pdf$", error="Use a path under /samples/ (frontend/public/samples).")
+
+
+class SampleSchema(Schema):
+    id = fields.String(required=True)
+    number = fields.String(required=True)
+    category = fields.String(required=True)
+    title = fields.String(required=True)
+    scenario = fields.String(required=True)
+    built = fields.String(required=True)
+    result = fields.String(required=True)
+    image = fields.Nested(ImageSchema, required=True)
+    pdf = fields.String(required=True, validate=SAMPLE_PDF)
+
+
+class SamplesSchema(Schema):
+    intro = fields.String(required=True)
+    note = fields.String(required=True)
+    items = fields.List(fields.Nested(SampleSchema), required=True, validate=validate.Length(min=1))
+
+
 class PortfolioSchema(Schema):
     profile = fields.Nested(ProfileSchema, required=True)
     stats = fields.List(fields.Nested(StatSchema), required=True)
@@ -158,6 +179,7 @@ class PortfolioSchema(Schema):
     education = fields.List(fields.Nested(EducationSchema), required=True)
     testimonials = fields.List(fields.Nested(TestimonialSchema), required=True)
     packages = fields.Nested(PackagesSchema, load_default=None, allow_none=True)
+    samples = fields.Nested(SamplesSchema, load_default=None, allow_none=True)
     messages = fields.List(fields.Nested(StoredMessageSchema), required=True)
 
 

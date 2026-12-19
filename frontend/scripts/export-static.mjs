@@ -28,9 +28,10 @@ const images = [
   portfolio.profile.photo?.src,
   ...portfolio.services.flatMap((s) => [s.image?.src, s.icon3d]),
   ...portfolio.places.map((p) => p.image?.src),
+  ...(portfolio.samples?.items ?? []).flatMap((s) => [s.image?.src, s.pdf]),
 ].filter(Boolean);
 const missingImages = images.filter((src) => !existsSync(join(dist, src)));
-if (missingImages.length) fail(`images referenced in db.json are not in the build: ${missingImages.join(', ')}`);
+if (missingImages.length) fail(`images or sample files referenced in db.json are not in the build: ${missingImages.join(', ')}`);
 
 if (!existsSync(CV_SOURCE)) fail(`CV not found at ${CV_SOURCE}`);
 

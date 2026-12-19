@@ -406,3 +406,28 @@ describe('Packages', () => {
     expect(container).toBeEmptyDOMElement();
   });
 });
+
+describe('Samples', () => {
+  it('shows every sample with its preview, steps and PDF links', async () => {
+    const { default: Samples } = await import('./Samples');
+    render(<Samples samples={portfolio.samples} />);
+    const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    expect(titles).toHaveLength(8);
+    expect(titles[0]).toBe('01Founder Inbox Triage System');
+    expect(screen.getAllByText('The scenario')).toHaveLength(8);
+    expect(screen.getByText(portfolio.samples.note)).toBeInTheDocument();
+    const view = screen.getAllByRole('link', { name: /View sample/ });
+    expect(view[0]).toHaveAttribute('href', '/samples/inbox-triage-system.pdf');
+    expect(view[0]).toHaveAttribute('target', '_blank');
+    expect(screen.getByAltText('Preview of the Investor Meeting Brief sample')).toHaveAttribute(
+      'src',
+      '/images/samples/investor-meeting-brief.webp',
+    );
+  });
+
+  it('renders nothing without samples', async () => {
+    const { default: Samples } = await import('./Samples');
+    const { container } = render(<Samples samples={undefined} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});

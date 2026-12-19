@@ -48,6 +48,9 @@ def _image_paths(data):
         yield service["icon3d"]
     for place in data["places"]:
         yield place["image"]["src"]
+    for sample in data["samples"]["items"]:
+        yield sample["image"]["src"]
+        yield sample["pdf"]
 
 
 def test_every_referenced_image_exists_in_frontend_public():
@@ -62,6 +65,14 @@ def test_every_image_has_alt_text_and_no_stock_headshot():
     assert data["profile"]["photo"] is None
     images = [data["profile"]["workSetupImage"], *(s["image"] for s in data["services"]), *(p["image"] for p in data["places"])]
     assert all(img["alt"].strip() for img in images)
+
+
+def test_work_samples_are_complete():
+    data = json.loads(REAL_DB.read_text(encoding="utf-8"))
+    items = data["samples"]["items"]
+    assert len(items) == 8
+    assert [s["number"] for s in items] == [f"{n:02d}" for n in range(1, 9)]
+    assert all(s["scenario"] and s["built"] and s["result"] and s["image"]["alt"] for s in items)
 
 
 def test_places_match_on_site_experience_countries():

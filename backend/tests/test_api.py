@@ -16,6 +16,7 @@ def test_portfolio_returns_public_collections_only(client):
     assert set(body) == {
         "profile", "stats", "differentiators", "services", "tools", "skills",
         "experience", "places", "process", "education", "testimonials", "packages",
+        "samples",
     }
     assert body["profile"]["name"] == "Ruth Kamau"
     assert len(body["experience"]) == 6

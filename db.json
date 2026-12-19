@@ -604,5 +604,123 @@
         "text": "A paid one-week trial of any package at the prorated rate. Keep going only if it works for you."
       }
     ]
+  },
+  "samples": {
+    "intro": "Examples of the systems and documents I build for founders: inbox, calendar, travel, meetings, processes and tracking.",
+    "note": "Each sample is an illustrative example of my work, not a real client deliverable.",
+    "items": [
+      {
+        "id": "inbox-triage-system",
+        "number": "01",
+        "category": "Inbox Management",
+        "title": "Founder Inbox Triage System",
+        "scenario": "A founder gets 140+ emails a day and important ones get buried under receipts, newsletters and cold pitches.",
+        "built": "A six-label system sorted by who acts, filter rules, a 4 pm daily summary and a before-and-after view of the same morning's inbox.",
+        "result": "About 12 emails a day reach the founder, each with a one-line summary, and deadlines are flagged before they're missed.",
+        "image": {
+          "src": "/images/samples/inbox-triage-system.webp",
+          "alt": "Preview of the Founder Inbox Triage System sample"
+        },
+        "pdf": "/samples/inbox-triage-system.pdf"
+      },
+      {
+        "id": "weekly-calendar-plan",
+        "number": "02",
+        "category": "Calendar Management",
+        "title": "Founder Weekly Calendar Plan",
+        "scenario": "A week packed with investor calls, demos, interviews and internal meetings, with no time left for deep work.",
+        "built": "A colour-coded week in New York time with protected focus blocks, buffers after external calls and one day set aside for external meetings.",
+        "result": "Two hours of focus every morning except Thursday, and every external call confirmed 24 hours ahead with a prep note.",
+        "image": {
+          "src": "/images/samples/weekly-calendar-plan.webp",
+          "alt": "Preview of the Founder Weekly Calendar Plan sample"
+        },
+        "pdf": "/samples/weekly-calendar-plan.pdf"
+      },
+      {
+        "id": "business-travel-itinerary",
+        "number": "03",
+        "category": "Travel Coordination",
+        "title": "Business Trip: New York to London",
+        "scenario": "A four-day trip for investor meetings and a customer kickoff.",
+        "built": "A day-by-day itinerary with flights, cars, hotel, meetings and a dinner, plus a pre-trip checklist and spending guide.",
+        "result": "One document with everything the founder needs on the ground, with free time kept in the schedule.",
+        "image": {
+          "src": "/images/samples/business-travel-itinerary.webp",
+          "alt": "Preview of the Business Trip: New York to London sample"
+        },
+        "pdf": "/samples/business-travel-itinerary.pdf"
+      },
+      {
+        "id": "meeting-notes-action-items",
+        "number": "04",
+        "category": "Meeting Support",
+        "title": "Meeting Notes and Action Items",
+        "scenario": "A leadership meeting where decisions get made but follow-ups slip.",
+        "built": "Notes with a short summary, the decisions and their reasons, and an action table with an owner, due date and status for each item.",
+        "result": "Everyone, including the person who missed the meeting, knows what was decided and who does what by when.",
+        "image": {
+          "src": "/images/samples/meeting-notes-action-items.webp",
+          "alt": "Preview of the Meeting Notes and Action Items sample"
+        },
+        "pdf": "/samples/meeting-notes-action-items.pdf"
+      },
+      {
+        "id": "sop-client-onboarding",
+        "number": "05",
+        "category": "Process Documentation",
+        "title": "SOP: New Client Onboarding",
+        "scenario": "Every new client was onboarded a little differently, and steps were missed.",
+        "built": "An 8-step process with owner, timing and tool for each step, a welcome email template and quality checks.",
+        "result": "New clients go from signed contract to kickoff in 5 working days, the same way every time.",
+        "image": {
+          "src": "/images/samples/sop-client-onboarding.webp",
+          "alt": "Preview of the SOP: New Client Onboarding sample"
+        },
+        "pdf": "/samples/sop-client-onboarding.pdf"
+      },
+      {
+        "id": "crm-lead-tracker",
+        "number": "06",
+        "category": "CRM and Pipeline",
+        "title": "Sales Pipeline Tracker",
+        "scenario": "Deals tracked across inboxes and memory, with follow-ups going cold.",
+        "built": "A pipeline tracker with stage, value, next step and due date for each deal, colour-coded by urgency, plus daily and weekly upkeep rules.",
+        "result": "An up-to-date view of every open deal, with overdue items flagged and escalated.",
+        "image": {
+          "src": "/images/samples/crm-lead-tracker.webp",
+          "alt": "Preview of the Sales Pipeline Tracker sample"
+        },
+        "pdf": "/samples/crm-lead-tracker.pdf"
+      },
+      {
+        "id": "expense-invoice-tracker",
+        "number": "07",
+        "category": "Bookkeeping Support",
+        "title": "Expense and Invoice Tracker",
+        "scenario": "Receipts scattered and an overdue client invoice nobody was chasing.",
+        "built": "A monthly tracker for expenses by category and invoices by status, with a clear plan for chasing late payments.",
+        "result": "Spend, outstanding invoices and overdue amounts visible at a glance, and a receipts folder ready for the accountant.",
+        "image": {
+          "src": "/images/samples/expense-invoice-tracker.webp",
+          "alt": "Preview of the Expense and Invoice Tracker sample"
+        },
+        "pdf": "/samples/expense-invoice-tracker.pdf"
+      },
+      {
+        "id": "investor-meeting-brief",
+        "number": "08",
+        "category": "Meeting Preparation",
+        "title": "Investor Meeting Brief",
+        "scenario": "A founder heading into a key investor call between back-to-back meetings.",
+        "built": "A one-page brief sent the evening before: who's on the call, what the fund invests in, likely questions and where the answers are.",
+        "result": "The founder walks in prepared after five minutes of reading, and follow-ups go out within two hours.",
+        "image": {
+          "src": "/images/samples/investor-meeting-brief.webp",
+          "alt": "Preview of the Investor Meeting Brief sample"
+        },
+        "pdf": "/samples/investor-meeting-brief.pdf"
+      }
+    ]
   }
 }
