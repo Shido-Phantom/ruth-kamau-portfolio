@@ -121,6 +121,13 @@ function Hero({ profile, stats }) {
                       <span>{profile.phone}</span>
                       <i className="bi bi-arrow-up-right ms-auto contact-pill__arrow" aria-hidden="true" />
                     </a>
+                    {profile.linkedin && (
+                      <a className="contact-pill" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                        <i className="bi bi-linkedin" aria-hidden="true" />
+                        <span>LinkedIn</span>
+                        <i className="bi bi-arrow-up-right ms-auto contact-pill__arrow" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>

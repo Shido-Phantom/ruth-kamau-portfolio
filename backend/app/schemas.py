@@ -1,6 +1,7 @@
 from marshmallow import Schema, ValidationError, fields, pre_load, validate
 
 PERIOD = validate.Regexp(r"^(\d{4}(-(0[1-9]|1[0-2]))?)?$", error="Use YYYY or YYYY-MM.")
+END_PERIOD = validate.Regexp(r"^((\d{4}(-(0[1-9]|1[0-2]))?)?|present)$", error="Use YYYY, YYYY-MM or present.")
 ICON = validate.Regexp(r"^bi-[a-z0-9-]+$", error="Use a Bootstrap Icons class.")
 IMAGE_PATH = validate.Regexp(
     r"^/images/[a-z0-9_-]+(/[a-z0-9_-]+)*\.(webp|jpg|jpeg|png)$",
@@ -40,6 +41,7 @@ class ProfileSchema(Schema):
     availability = fields.String(required=True)
     workSetup = fields.String(required=True)
     summary = fields.String(required=True)
+    linkedin = fields.Url(load_default=None, allow_none=True)
 
 
 class StatSchema(Schema):
@@ -65,7 +67,7 @@ class ExperienceSchema(Schema):
     country = fields.String(required=True)
     mode = fields.String(required=True, validate=validate.OneOf(["remote", "onsite"]))
     start = fields.String(required=True, validate=PERIOD)
-    end = fields.String(required=True, validate=PERIOD)
+    end = fields.String(required=True, validate=END_PERIOD)
     impact = fields.List(fields.String(), required=True)
     highlights = fields.List(fields.String(), required=True)
 
@@ -126,6 +128,24 @@ class StoredMessageSchema(Schema):
     createdAt = fields.String(required=True)
 
 
+class PlanSchema(Schema):
+    id = fields.String(required=True)
+    name = fields.String(required=True)
+    subtitle = fields.String(required=True)
+    price = fields.Integer(required=True, validate=validate.Range(min=0))
+    hours = fields.String(required=True)
+    # "for" is a Python keyword, so the attribute has another name.
+    for_ = fields.String(required=True, data_key="for")
+    popular = fields.Boolean(required=True)
+    features = fields.List(fields.String(), required=True, validate=validate.Length(min=1))
+
+
+class PackagesSchema(Schema):
+    intro = fields.String(required=True)
+    plans = fields.List(fields.Nested(PlanSchema), required=True)
+    extras = fields.List(fields.Nested(CardSchema), required=True)
+
+
 class PortfolioSchema(Schema):
     profile = fields.Nested(ProfileSchema, required=True)
     stats = fields.List(fields.Nested(StatSchema), required=True)
@@ -138,6 +158,7 @@ class PortfolioSchema(Schema):
     process = fields.List(fields.Nested(CardSchema), required=True)
     education = fields.List(fields.Nested(EducationSchema), required=True)
     testimonials = fields.List(fields.Nested(TestimonialSchema), required=True)
+    packages = fields.Nested(PackagesSchema, load_default=None, allow_none=True)
     messages = fields.List(fields.Nested(StoredMessageSchema), required=True)
 
 

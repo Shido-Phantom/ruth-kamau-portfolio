@@ -99,7 +99,7 @@ function Contact({ profile }) {
       <div className="row g-4 g-lg-5">
         <div className="col-lg-5">
           <p className="fs-5 mb-4">
-            Need a dependable virtual assistant for your inbox, calendar, travel or client communications? Send {firstName} a
+            Need a dependable executive assistant for your inbox, calendar, travel or client communications? Send {firstName} a
             message, or grab the full CV.
           </p>
           <ul className="list-unstyled d-grid gap-3 mb-0">
@@ -122,6 +122,15 @@ function Contact({ profile }) {
                 <span>{profile.phone}</span>
               </a>
             </li>
+            {profile.linkedin && (
+              <li>
+                <a className="contact-pill" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                  <i className="bi bi-linkedin" aria-hidden="true" />
+                  <span>LinkedIn profile</span>
+                  <i className="bi bi-arrow-up-right ms-auto contact-pill__arrow" aria-hidden="true" />
+                </a>
+              </li>
+            )}
             <li className="contact-pill">
               <i className="bi bi-geo-alt-fill" aria-hidden="true" />
               <span>{profile.location}</span>

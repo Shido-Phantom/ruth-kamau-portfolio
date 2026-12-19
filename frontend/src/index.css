@@ -1514,3 +1514,31 @@ a.contact-pill:hover .contact-pill__arrow {
     mask-image: none;
   }
 }
+
+/* ---------- Packages ---------- */
+.package-card__price {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.package-card__price .text-body-secondary {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.package-card__list li {
+  padding: 0.3rem 0;
+}
+.package-card__list i {
+  color: var(--bs-primary);
+}
+.package-card--popular {
+  border: 2px solid var(--bs-primary);
+}
+.package-card__flag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--bs-primary);
+  color: #04150d;
+}

@@ -57,7 +57,7 @@ describe('skill index', () => {
   const index = buildSkillIndex(portfolio.skills);
 
   it('indexes every skill from db.json', () => {
-    expect(index.total).toBe(31);
+    expect(index.total).toBe(36);
   });
 
   it('returns the precomputed result for an empty query', () => {
@@ -90,7 +90,7 @@ describe('skill index', () => {
 
   it('does not mutate the source data', () => {
     searchSkills(index, 'sql');
-    expect(portfolio.skills[2].items).toHaveLength(13);
+    expect(portfolio.skills[2].items).toHaveLength(17);
   });
 });
 
@@ -99,9 +99,9 @@ describe('experience index', () => {
 
   it('builds filters with counts: all, modes, then countries', () => {
     expect(filters.map((f) => [f.label, f.count])).toEqual([
-      ['All', 6],
+      ['All', 7],
+      ['Remote', 3],
       ['On-site', 4],
-      ['Remote', 2],
       ['Jordan', 1],
       ['Kenya', 1],
       ['Kuwait', 2],
@@ -109,12 +109,12 @@ describe('experience index', () => {
   });
 
   it('buckets roles by filter key', () => {
-    expect(buckets.get('mode:remote').map((e) => e.id)).toEqual(['freelance-executive', 'ai-annotation']);
+    expect(buckets.get('mode:remote').map((e) => e.id)).toEqual(['freelance-ea-2026', 'freelance-executive', 'ai-annotation']);
     expect(buckets.get('country:Kuwait').map((e) => e.id)).toEqual(['wataniya', 'courtyard-marriott']);
   });
 
   it('derives period and duration once per role, shared across buckets', () => {
-    const first = buckets.get(ALL)[0];
+    const first = buckets.get(ALL).find((e) => e.id === 'movenpick');
     expect(first.period).toBe('Mar 2023 – Feb 2025');
     expect(first.duration).toBe('2 yrs');
     expect(buckets.get('country:Jordan')[0]).toBe(first);
@@ -179,5 +179,15 @@ describe('message validation', () => {
     expect(firstErrors({ email: ['Not a valid email address.', 'other'] })).toEqual({
       email: 'Not a valid email address.',
     });
+  });
+});
+
+describe('present end dates', () => {
+  it('shows Present and counts months up to this month', async () => {
+    const { formatPeriod, monthsBetween } = await import('./format');
+    expect(formatPeriod('2026-01', 'present')).toBe('Jan 2026 – Present');
+    const now = new Date();
+    const expected = (now.getFullYear() - 2026) * 12 + now.getMonth() + 1;
+    expect(monthsBetween('2026-01', 'present')).toBe(expected);
   });
 });

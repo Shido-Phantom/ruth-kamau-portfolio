@@ -1,24 +1,36 @@
 {
   "profile": {
     "name": "Ruth Kamau",
-    "title": "Virtual Assistant",
+    "title": "Executive Virtual Assistant",
     "headline": [
-      "Executive & Administrative Support",
-      "Client Service & Travel Coordination"
+      "Founder & CEO Support",
+      "Inbox, Calendar, Travel & Operations"
     ],
-    "tagline": "I keep inboxes, calendars, travel and clients running smoothly, so you can focus on the work only you can do.",
+    "tagline": "I take the inbox, calendar, follow-ups and admin off a founder's plate, so you can focus on building.",
     "roles": [
-      "Executive Support",
+      "Founder & CEO Support",
       "Inbox & Calendar Management",
       "Travel Coordination",
-      "Client Service",
-      "Reporting & Data Upkeep"
+      "SOPs & Operations",
+      "Client Service"
     ],
     "badges": [
-      { "icon": "bi-briefcase", "label": "7+ years experience" },
-      { "icon": "bi-mortarboard-fill", "label": "BBA degree" },
-      { "icon": "bi-shield-lock", "label": "NDA-ready" },
-      { "icon": "bi-globe2", "label": "US EST & EMEA hours" }
+      {
+        "icon": "bi-briefcase",
+        "label": "10+ years experience"
+      },
+      {
+        "icon": "bi-mortarboard-fill",
+        "label": "BBA degree"
+      },
+      {
+        "icon": "bi-shield-lock",
+        "label": "NDA-ready"
+      },
+      {
+        "icon": "bi-globe2",
+        "label": "US & UK hours"
+      }
     ],
     "timeZone": "Africa/Nairobi",
     "photo": null,
@@ -30,18 +42,49 @@
     "phone": "+254 743 985 328",
     "email": "ruthwk2@gmail.com",
     "languages": [
-      { "name": "English", "level": "Fluent" },
-      { "name": "Swahili", "level": "Native" }
+      {
+        "name": "English",
+        "level": "Fluent"
+      },
+      {
+        "name": "Swahili",
+        "level": "Native"
+      }
     ],
-    "availability": "Fully remote | Available US EST & EMEA hours",
-    "workSetup": "Dedicated home office, reliable internet, backup power, professional headset.",
-    "summary": "Versatile administrative professional with a Bachelor's degree in Business Administration and 7+ years of front-office, executive and client support experience across Kenya, Jordan and Kuwait, including nearly two years of freelance remote executive support. Skilled in inbox and calendar management, recurring reporting, CRM and database upkeep, travel planning and daily financial reconciliation, with a record of 95% guest satisfaction and error-free request routing. Recent Back-End Web Development training (ALX Africa) adds strong spreadsheet, database and systems skills and makes new tools quick to learn. Trusted with sensitive information under strict confidentiality, with nearly three years of fully remote, self-managed work."
+    "availability": "Fully remote | Works US & UK hours",
+    "workSetup": "Dedicated quiet home office, reliable internet, backup power, professional headset.",
+    "summary": "Executive assistant who helps busy founders and small teams get hours back every week. I take on the work that keeps a business running: inbox and calendar management, travel and itineraries, meeting coordination, follow-ups, customer emails, and day-to-day records and reconciliation. I bring 10+ years in client-facing operations across Kenya, Jordan and Kuwait, with 2.5+ of them supporting founders remotely, and a Bachelor's degree in Business Administration. I've handled 60+ emails a day for founders, kept billing and records in QuickBooks, built SOPs that cut repeat questions from new hires by half, and coordinated events of 500 to 1,000 guests. Recent Back-End Web Development training (ALX Africa) and daily use of AI tools like Claude, ChatGPT and Otter.ai make new systems quick to learn.",
+    "linkedin": "https://www.linkedin.com/in/ruth-kamau-240"
   },
   "stats": [
-    { "id": "years", "label": "Years of experience", "value": 7, "suffix": "+", "icon": "bi-briefcase" },
-    { "id": "satisfaction", "label": "Guest satisfaction", "value": 95, "suffix": "%", "icon": "bi-emoji-smile" },
-    { "id": "countries", "label": "Countries worked in", "value": 3, "suffix": "", "icon": "bi-globe-europe-africa" },
-    { "id": "compliance", "label": "Safety compliance", "value": 100, "suffix": "%", "icon": "bi-shield-check" }
+    {
+      "id": "years",
+      "label": "Years in client-facing operations",
+      "value": 10,
+      "suffix": "+",
+      "icon": "bi-briefcase"
+    },
+    {
+      "id": "emails",
+      "label": "Founder emails triaged a day",
+      "value": 60,
+      "suffix": "+",
+      "icon": "bi-envelope-check"
+    },
+    {
+      "id": "hours-saved",
+      "label": "Hours a week saved for a founder",
+      "value": 5,
+      "suffix": "+",
+      "icon": "bi-hourglass-split"
+    },
+    {
+      "id": "fewer-questions",
+      "label": "Fewer repeat questions from new hires",
+      "value": 50,
+      "suffix": "%",
+      "icon": "bi-journal-check"
+    }
   ],
   "differentiators": [
     {
@@ -54,19 +97,19 @@
       "id": "time-zones",
       "icon": "bi-globe2",
       "title": "Works your hours",
-      "text": "Nearly three years of fully remote, self-managed work, available across US EST and EMEA hours."
+      "text": "2.5+ years supporting founders remotely and self-managed, covering US and UK hours with backup power and internet."
     },
     {
       "id": "tech",
       "icon": "bi-cpu",
       "title": "Tech-fluent & AI-literate",
-      "text": "Back-End Web Development training (Python, SQL, Git) and AI data annotation experience make new tools quick to learn."
+      "text": "Uses Claude, ChatGPT and Otter.ai daily, with Back-End Web Development training (Python, SQL, Git) that makes new tools quick to learn."
     },
     {
       "id": "international",
       "icon": "bi-people",
       "title": "International service",
-      "text": "Seven years supporting executives, VIPs, corporate clients and international guests in Kenya, Jordan and Kuwait."
+      "text": "10+ years supporting executives, VIPs, corporate clients and international guests in Kenya, Jordan and Kuwait."
     }
   ],
   "services": [
@@ -74,64 +117,150 @@
       "id": "inbox-calendar",
       "title": "Inbox & Calendar Management",
       "icon3d": "/images/3d/calendar.webp",
-      "image": { "src": "/images/services/inbox-calendar.webp", "alt": "Tidy desk with a monitor, planner, coffee cup and plants" },
+      "image": {
+        "src": "/images/services/inbox-calendar.webp",
+        "alt": "Tidy desk with a monitor, planner, coffee cup and plants"
+      },
       "description": "Inbox triage and drafted replies, plus calendar and meeting coordination across time zones.",
-      "deliverables": ["Prioritised inbox with drafted replies", "Meeting scheduling & agendas", "Notes and action-item follow-up"]
+      "deliverables": [
+        "Prioritised inbox with drafted replies",
+        "Meeting scheduling & agendas",
+        "Notes and action-item follow-up"
+      ]
     },
     {
       "id": "travel",
       "title": "Travel & Itinerary Planning",
       "icon3d": "/images/3d/airplane.webp",
-      "image": { "src": "/images/services/travel.webp", "alt": "Bright modern transit terminal with travellers and luggage" },
+      "image": {
+        "src": "/images/services/travel.webp",
+        "alt": "Bright modern transit terminal with travellers and luggage"
+      },
       "description": "Trip planning for executives and VIPs: flights, accommodation, itineraries and vendor bookings.",
-      "deliverables": ["Detailed itineraries", "Hotel & vendor coordination", "VIP logistics and access"]
+      "deliverables": [
+        "Detailed itineraries",
+        "Hotel & vendor coordination",
+        "VIP logistics and access"
+      ]
     },
     {
       "id": "client-support",
       "title": "Client & Customer Support",
       "icon3d": "/images/3d/headphone.webp",
-      "image": { "src": "/images/services/client-support.webp", "alt": "Black over-ear headset on a white surface" },
+      "image": {
+        "src": "/images/services/client-support.webp",
+        "alt": "Black over-ear headset on a white surface"
+      },
       "description": "Fast, friendly replies by email and chat, with clear escalation so nothing important slips.",
-      "deliverables": ["Email & chat support", "Request routing and escalation", "Calm de-escalation"]
+      "deliverables": [
+        "Email & chat support",
+        "Request routing and escalation",
+        "Calm de-escalation"
+      ]
     },
     {
       "id": "reporting",
       "title": "Reporting & Data Management",
       "icon3d": "/images/3d/bar-chart.webp",
-      "image": { "src": "/images/services/reporting.webp", "alt": "Laptop screen showing line and pie charts" },
+      "image": {
+        "src": "/images/services/reporting.webp",
+        "alt": "Laptop screen showing line and pie charts"
+      },
       "description": "Recurring reports, CRM and database upkeep, and clean spreadsheets you can rely on.",
-      "deliverables": ["Daily & weekly reports", "CRM and database updates", "SQL and spreadsheet work"]
+      "deliverables": [
+        "Daily & weekly reports",
+        "CRM and database updates",
+        "SQL and spreadsheet work"
+      ]
     },
     {
       "id": "bookkeeping",
       "title": "Bookkeeping Support",
       "icon3d": "/images/3d/abacus.webp",
-      "image": { "src": "/images/services/bookkeeping.webp", "alt": "Calculator, pencil and sticky note on a desk" },
+      "image": {
+        "src": "/images/services/bookkeeping.webp",
+        "alt": "Calculator, pencil and sticky note on a desk"
+      },
       "description": "Daily reconciliation, transaction processing and billing follow-up, including QuickBooks.",
-      "deliverables": ["Account reconciliation", "Billing inquiries", "Discrepancy follow-up"]
+      "deliverables": [
+        "Account reconciliation",
+        "Billing inquiries",
+        "Discrepancy follow-up"
+      ]
     },
     {
       "id": "documents",
       "title": "Documents & SOPs",
       "icon3d": "/images/3d/file-folder.webp",
-      "image": { "src": "/images/services/documents.webp", "alt": "Open lined notebook with a pen on a dark wooden desk" },
+      "image": {
+        "src": "/images/services/documents.webp",
+        "alt": "Open lined notebook with a pen on a dark wooden desk"
+      },
       "description": "Organised files in Google Workspace and Microsoft 365, and clear SOPs for repeatable work.",
-      "deliverables": ["File & folder systems", "SOP creation", "Task and deadline tracking"]
+      "deliverables": [
+        "File & folder systems",
+        "SOP creation",
+        "Task and deadline tracking"
+      ]
     }
   ],
   "tools": [
-    { "name": "Microsoft 365", "icon": "bi-microsoft" },
-    { "name": "Google Workspace", "icon": "bi-google" },
-    { "name": "Slack", "icon": "bi-slack" },
-    { "name": "Zoom", "icon": "bi-camera-video" },
-    { "name": "Calendly", "icon": "bi-calendar-week" },
-    { "name": "Asana", "icon": "bi-check2-circle" },
-    { "name": "Trello", "icon": "bi-trello" },
-    { "name": "Canva", "icon": "bi-palette" },
-    { "name": "QuickBooks", "icon": "bi-calculator" },
-    { "name": "SQL", "icon": "bi-database" },
-    { "name": "Python", "icon": "bi-filetype-py" },
-    { "name": "Git", "icon": "bi-git" }
+    {
+      "name": "Google Workspace",
+      "icon": "bi-google"
+    },
+    {
+      "name": "Microsoft 365",
+      "icon": "bi-microsoft"
+    },
+    {
+      "name": "Slack",
+      "icon": "bi-slack"
+    },
+    {
+      "name": "Notion",
+      "icon": "bi-journal-text"
+    },
+    {
+      "name": "Asana",
+      "icon": "bi-check2-circle"
+    },
+    {
+      "name": "Trello",
+      "icon": "bi-trello"
+    },
+    {
+      "name": "HubSpot",
+      "icon": "bi-people"
+    },
+    {
+      "name": "Zendesk",
+      "icon": "bi-headset"
+    },
+    {
+      "name": "QuickBooks",
+      "icon": "bi-calculator"
+    },
+    {
+      "name": "Calendly",
+      "icon": "bi-calendar-week"
+    },
+    {
+      "name": "Zoom",
+      "icon": "bi-camera-video"
+    },
+    {
+      "name": "Canva",
+      "icon": "bi-palette"
+    },
+    {
+      "name": "Claude & ChatGPT",
+      "icon": "bi-stars"
+    },
+    {
+      "name": "Otter.ai",
+      "icon": "bi-mic"
+    }
   ],
   "skills": [
     {
@@ -139,13 +268,14 @@
       "category": "Executive & Admin Support",
       "icon": "bi-calendar-check",
       "items": [
+        "Gatekeeping and first point of contact",
         "Inbox management and prioritization",
         "Calendar and meeting coordination",
         "Meeting notes and action items",
         "Task and deadline tracking",
         "Travel and itinerary planning",
-        "Document and file organization",
-        "SOP creation"
+        "Research and presentations",
+        "SOP creation and onboarding checklists"
       ]
     },
     {
@@ -167,15 +297,19 @@
       "category": "Data & Tech",
       "icon": "bi-laptop",
       "items": [
-        "Microsoft 365 (Expert)",
         "Google Workspace",
+        "Microsoft 365 (Expert)",
         "Slack",
-        "Zoom",
-        "Calendly",
+        "Notion",
         "Asana",
         "Trello",
-        "Canva",
+        "HubSpot",
+        "Zendesk",
         "QuickBooks",
+        "Calendly",
+        "Zoom",
+        "Canva",
+        "Claude, ChatGPT & Otter.ai",
         "Property Management Systems (PMS)",
         "POS systems",
         "Database management (SQL)",
@@ -196,15 +330,37 @@
   ],
   "experience": [
     {
+      "id": "freelance-ea-2026",
+      "role": "Executive Assistant",
+      "company": "Freelance, International Clients",
+      "location": "Remote",
+      "country": "Remote",
+      "mode": "remote",
+      "start": "2026-01",
+      "end": "present",
+      "impact": [
+        "2 founder inboxes",
+        "60+ emails a day"
+      ],
+      "highlights": [
+        "Triaged 2 founder inboxes (60+ emails and client inquiries a day, plus Slack) with priority labels and cleared them by end of day.",
+        "Sent same-day summaries, decisions and action items from 4–5 weekly team and client meetings using Otter.ai and Claude, and tracked every follow-up to completion.",
+        "Drafted routine replies with AI tools and flagged urgent messages for the founders."
+      ]
+    },
+    {
       "id": "movenpick",
       "role": "Guest Services Representative",
-      "company": "Mövenpick Resort & Spa Dead Sea",
+      "company": "5-star resort & spa, Dead Sea",
       "location": "Jordan",
       "country": "Jordan",
       "mode": "onsite",
       "start": "2023-03",
       "end": "2025-02",
-      "impact": ["95% guest satisfaction", "Zero routing errors"],
+      "impact": [
+        "95% guest satisfaction",
+        "Zero routing errors"
+      ],
       "highlights": [
         "Handled high-volume email and multi-line phone communications, sorting, prioritizing and drafting responses so leadership dealt only with critical escalations.",
         "Logged, prioritized and dispatched service requests to the correct departments through the Property Management System (PMS) with zero routing errors.",
@@ -215,14 +371,17 @@
     },
     {
       "id": "freelance-executive",
-      "role": "Freelance Executive & Client Support Assistant",
-      "company": "Self-employed, International Clients",
+      "role": "Executive & Client Support Assistant",
+      "company": "Freelance, International Clients",
       "location": "Remote",
       "country": "Remote",
       "mode": "remote",
       "start": "2021-06",
       "end": "2023-02",
-      "impact": ["Multiple clients across time zones", "Confidential work under NDA"],
+      "impact": [
+        "Multiple clients across time zones",
+        "Confidential work under NDA"
+      ],
       "highlights": [
         "Provided remote executive and administrative support to multiple clients across time zones, managing inboxes, prioritizing correspondence and drafting responses.",
         "Coordinated calendars and meetings, prepared agendas, took notes and tracked action items through to completion.",
@@ -241,7 +400,9 @@
       "mode": "onsite",
       "start": "2019-10",
       "end": "2021-06",
-      "impact": ["Trained new front-of-house staff"],
+      "impact": [
+        "Trained new front-of-house staff"
+      ],
       "highlights": [
         "Handled multi-channel correspondence (email, phone, in person) and digital filing, routing inquiries to the right staff on time.",
         "Kept digital calendars, reservations and customer database records accurate; organized daily operational logs.",
@@ -258,7 +419,9 @@
       "mode": "remote",
       "start": "2018-10",
       "end": "2019-09",
-      "impact": ["Guideline-precise AI training data"],
+      "impact": [
+        "Guideline-precise AI training data"
+      ],
       "highlights": [
         "Labelled and annotated text, image and data sets to precise project guidelines, with close attention to accuracy and consistency.",
         "Built a disciplined, self-directed remote work routine, meeting deadlines while working independently."
@@ -273,7 +436,10 @@
       "mode": "onsite",
       "start": "2018-02",
       "end": "2018-09",
-      "impact": ["100% safety compliance", "7 international routes"],
+      "impact": [
+        "100% safety compliance",
+        "7 international routes"
+      ],
       "highlights": [
         "Flew international routes (Tbilisi, Baku, Istanbul, Trabzon, Madrid, Kathmandu, Singapore), delivering professional service to diverse international passengers.",
         "Completed pre-flight documentation and safety checks accurately, maintaining 100% compliance with safety and security protocols.",
@@ -283,13 +449,16 @@
     {
       "id": "courtyard-marriott",
       "role": "Front Desk Hostess & Events Coordinator",
-      "company": "Courtyard by Marriott Hotel",
+      "company": "International business hotel, Kuwait City",
       "location": "Kuwait",
       "country": "Kuwait",
       "mode": "onsite",
       "start": "2015-03",
       "end": "2018-02",
-      "impact": ["VIP itineraries & credentials"],
+      "impact": [
+        "Events of 500–1,000 guests",
+        "VIP itineraries & credentials"
+      ],
       "highlights": [
         "Coordinated complex calendars for meeting room bookings, corporate events and holiday functions using digital scheduling tools.",
         "Oversaw detailed VIP itineraries, reservations, access logs and credential issuance under strict confidentiality and security protocols.",
@@ -303,19 +472,28 @@
       "id": "kenya",
       "country": "Kenya",
       "city": "Nairobi · current home base",
-      "image": { "src": "/images/places/kenya.webp", "alt": "Nairobi city skyline at dusk" }
+      "image": {
+        "src": "/images/places/kenya.webp",
+        "alt": "Nairobi city skyline at dusk"
+      }
     },
     {
       "id": "jordan",
       "country": "Jordan",
       "city": "Dead Sea",
-      "image": { "src": "/images/places/jordan.webp", "alt": "The Dead Sea and the hills beyond it under a hazy sky" }
+      "image": {
+        "src": "/images/places/jordan.webp",
+        "alt": "The Dead Sea and the hills beyond it under a hazy sky"
+      }
     },
     {
       "id": "kuwait",
       "country": "Kuwait",
       "city": "Kuwait City",
-      "image": { "src": "/images/places/kuwait.webp", "alt": "Kuwait City skyline seen across the water" }
+      "image": {
+        "src": "/images/places/kuwait.webp",
+        "alt": "Kuwait City skyline seen across the water"
+      }
     }
   ],
   "process": [
@@ -377,5 +555,73 @@
       "type": "diploma"
     }
   ],
-  "messages": []
+  "messages": [],
+  "packages": {
+    "intro": "Monthly retainers in USD, paid in advance. One dedicated assistant, no agency in between.",
+    "plans": [
+      {
+        "id": "starter",
+        "name": "Starter",
+        "subtitle": "Inbox & Calendar",
+        "price": 600,
+        "hours": "10 hrs a week",
+        "for": "For a founder drowning in email",
+        "popular": false,
+        "features": [
+          "Inbox triage with priority labels, cleared daily",
+          "Calendar across time zones",
+          "Meeting scheduling and reminders",
+          "Reply templates for common emails"
+        ]
+      },
+      {
+        "id": "core",
+        "name": "Core",
+        "subtitle": "Founder Support",
+        "price": 1100,
+        "hours": "20 hrs a week",
+        "for": "For a freshly funded founder with no ops hire yet",
+        "popular": true,
+        "features": [
+          "Everything in Starter",
+          "Same-day meeting notes and action items, chased until done",
+          "Travel bookings",
+          "Tasks in Asana, Trello or Notion",
+          "Receipts and expense tracking",
+          "Vendor and contractor follow-ups"
+        ]
+      },
+      {
+        "id": "full-time",
+        "name": "Full-Time",
+        "subtitle": "Executive & Ops Partner",
+        "price": 2000,
+        "hours": "40 hrs a week",
+        "for": "For a founder who needs a right hand every day",
+        "popular": false,
+        "features": [
+          "Everything in Core",
+          "Invoices, expense logs and QuickBooks",
+          "SOPs and onboarding checklists for new hires",
+          "Automated follow-ups and reminders",
+          "Events, customer and inbox support",
+          "First point of contact for you"
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "id": "projects",
+        "icon": "bi-lightning-charge",
+        "title": "Projects, pay as you go",
+        "text": "$18/hr, 5-hour minimum. Inbox clean-up, SOP setup, or sorting a backlog of receipts and invoices."
+      },
+      {
+        "id": "trial",
+        "icon": "bi-hand-thumbs-up",
+        "title": "Try it for a week",
+        "text": "A paid one-week trial of any package at the prorated rate. Keep going only if it works for you."
+      }
+    ]
+  }
 }

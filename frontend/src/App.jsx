@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import ToolsMarquee from './components/ToolsMarquee';
 import About from './components/About';
 import Services from './components/Services';
+import Packages from './components/Packages';
 import Experience from './components/Experience';
 import Places from './components/Places';
 import Skills from './components/Skills';
@@ -69,6 +70,7 @@ export default function App() {
             <ToolsMarquee tools={data.tools} />
             <About profile={data.profile} stats={data.stats} differentiators={data.differentiators} />
             <Services services={data.services} />
+            <Packages packages={data.packages} />
             <Experience experience={data.experience} />
             <Places places={data.places} experience={data.experience} />
             <Skills skills={data.skills} />

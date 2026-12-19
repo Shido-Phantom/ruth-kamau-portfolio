@@ -2,6 +2,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 export function formatMonth(period) {
   if (!period) return '';
+  if (period === 'present') return 'Present';
   const [year, month] = period.split('-');
   return month ? `${MONTHS[Number(month) - 1]} ${year}` : year;
 }
@@ -14,6 +15,10 @@ export function formatPeriod(start, end) {
 
 // Inclusive month count, so Mar 2023 – Feb 2025 is 24 months.
 export function monthsBetween(start, end) {
+  if (end === 'present') {
+    const now = new Date();
+    end = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  }
   const [sy, sm = 1] = start.split('-').map(Number);
   const [ey, em = 12] = end.split('-').map(Number);
   return (ey - sy) * 12 + (em - sm) + 1;

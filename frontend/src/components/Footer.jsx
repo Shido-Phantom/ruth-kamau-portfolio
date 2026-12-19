@@ -35,6 +35,11 @@ function Footer({ profile }) {
             <a href={tel} aria-label="Phone" className="social-btn">
               <i className="bi bi-telephone" aria-hidden="true" />
             </a>
+            {profile.linkedin && (
+              <a href={profile.linkedin} aria-label="LinkedIn" className="social-btn" target="_blank" rel="noopener noreferrer">
+                <i className="bi bi-linkedin" aria-hidden="true" />
+              </a>
+            )}
             <a href="#home" aria-label="Back to top" className="social-btn">
               <i className="bi bi-arrow-up" aria-hidden="true" />
             </a>

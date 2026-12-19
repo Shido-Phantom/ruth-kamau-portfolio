@@ -19,7 +19,7 @@ import { intersect } from '../test/observers';
 describe('Skills', () => {
   it('shows every skill group initially', () => {
     render(<Skills skills={portfolio.skills} />);
-    expect(screen.getByText('Showing 31 of 31 skills')).toBeInTheDocument();
+    expect(screen.getByText('Showing 36 of 36 skills')).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4);
   });
 
@@ -28,7 +28,7 @@ describe('Skills', () => {
     render(<Skills skills={portfolio.skills} />);
     await user.type(screen.getByLabelText('Search skills'), 'asana');
 
-    expect(await screen.findByText('Showing 1 of 31 skills')).toBeInTheDocument();
+    expect(await screen.findByText('Showing 1 of 36 skills')).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(1);
     expect(screen.getByText('Asana', { selector: 'mark' })).toBeInTheDocument();
   });
@@ -45,8 +45,8 @@ describe('Experience', () => {
   it('lists every role newest first', () => {
     render(<Experience experience={portfolio.experience} />);
     const roles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
-    expect(roles[0]).toBe('Guest Services Representative');
-    expect(roles).toHaveLength(6);
+    expect(roles[0]).toBe('Executive Assistant');
+    expect(roles).toHaveLength(7);
   });
 
   it('filters roles by work mode', async () => {
@@ -57,7 +57,8 @@ describe('Experience', () => {
 
     expect(remote).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
-      'Freelance Executive & Client Support Assistant',
+      'Executive Assistant',
+      'Executive & Client Support Assistant',
       'AI Data Annotation Specialist',
     ]);
   });
@@ -381,5 +382,27 @@ describe('ScrollIndicators', () => {
     await waitFor(() => expect(bar.style.transform).toBe('scaleX(0)'));
     expect(top).not.toHaveClass('is-visible');
     delete document.documentElement.scrollHeight;
+  });
+});
+
+describe('Packages', () => {
+  it('shows each plan with its price and the extras', async () => {
+    const { default: Packages } = await import('./Packages');
+    render(<Packages packages={portfolio.packages} />);
+    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+      'Starter',
+      'Core',
+      'Full-Time',
+      'Projects, pay as you go',
+      'Try it for a week',
+    ]);
+    expect(screen.getByText('$1,100')).toBeInTheDocument();
+    expect(screen.getByText('Most popular')).toBeInTheDocument();
+  });
+
+  it('renders nothing without plans', async () => {
+    const { default: Packages } = await import('./Packages');
+    const { container } = render(<Packages packages={undefined} />);
+    expect(container).toBeEmptyDOMElement();
   });
 });

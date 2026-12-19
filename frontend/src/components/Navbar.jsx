@@ -6,11 +6,12 @@ import { CV_URL } from '../lib/api';
 export const NAV_LINKS = [
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
+  { id: 'packages', label: 'Packages' },
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ];
-export const SECTION_IDS = ['home', 'about', 'services', 'experience', 'places', 'skills', 'process', 'education', 'contact'];
+export const SECTION_IDS = ['home', 'about', 'services', 'packages', 'experience', 'places', 'skills', 'process', 'education', 'contact'];
 const NAV_ALIASES = { places: 'experience' };
 
 export default function Navbar({ name, ready, theme, onToggleTheme }) {

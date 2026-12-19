@@ -18,7 +18,7 @@ describe('App', () => {
       expect(document.getElementById(id)).toBeInTheDocument();
     }
     expect(document.getElementById('testimonials')).toBeNull();
-    expect(screen.getByText('Guest satisfaction')).toBeInTheDocument();
+    expect(screen.getByText('Founder emails triaged a day')).toBeInTheDocument();
     expect(screen.getByText('95% guest satisfaction', { selector: '.impact-badge' })).toBeInTheDocument();
     const cvLinks = screen.getAllByRole('link', { name: /Download CV/ });
     expect(cvLinks).toHaveLength(2);
@@ -26,7 +26,7 @@ describe('App', () => {
     expect(document.getElementById('contact')).toHaveAttribute('data-bs-theme', 'dark');
     expect(screen.getByText('Back-End Web Development')).toBeInTheDocument();
     expect(screen.getAllByText('ruthwk2@gmail.com').length).toBeGreaterThan(0);
-    await waitFor(() => expect(document.title).toBe('Ruth Kamau | Virtual Assistant'));
+    await waitFor(() => expect(document.title).toBe('Ruth Kamau | Executive Virtual Assistant'));
   });
 
   it('scrolls to the section in the URL hash once content has loaded', async () => {
