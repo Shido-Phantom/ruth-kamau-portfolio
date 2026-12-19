@@ -3,7 +3,6 @@ import { initials } from '../lib/format';
 import { NAV_LINKS } from './Navbar';
 
 function Footer({ profile }) {
-  const tel = `tel:${profile.phone.replace(/\s+/g, '')}`;
   return (
     <footer className="site-footer" data-bs-theme="dark">
       <div className="container py-5">
@@ -31,9 +30,6 @@ function Footer({ profile }) {
           <div className="col-md-3 d-flex gap-2 justify-content-md-end">
             <a href={`mailto:${profile.email}`} aria-label="Email" className="social-btn">
               <i className="bi bi-envelope" aria-hidden="true" />
-            </a>
-            <a href={tel} aria-label="Phone" className="social-btn">
-              <i className="bi bi-telephone" aria-hidden="true" />
             </a>
             {profile.linkedin && (
               <a href={profile.linkedin} aria-label="LinkedIn" className="social-btn" target="_blank" rel="noopener noreferrer">

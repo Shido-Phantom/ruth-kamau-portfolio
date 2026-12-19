@@ -35,7 +35,6 @@ class ProfileSchema(Schema):
     photo = fields.Nested(ImageSchema, required=True, allow_none=True)
     workSetupImage = fields.Nested(ImageSchema, required=True)
     location = fields.String(required=True)
-    phone = fields.String(required=True)
     email = fields.Email(required=True)
     languages = fields.List(fields.Nested(LanguageSchema), required=True)
     availability = fields.String(required=True)

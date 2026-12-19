@@ -116,11 +116,6 @@ function Hero({ profile, stats }) {
                       <span>{profile.email}</span>
                       <i className="bi bi-arrow-up-right ms-auto contact-pill__arrow" aria-hidden="true" />
                     </a>
-                    <a className="contact-pill" href={`tel:${profile.phone.replace(/\s+/g, '')}`}>
-                      <i className="bi bi-telephone-fill" aria-hidden="true" />
-                      <span>{profile.phone}</span>
-                      <i className="bi bi-arrow-up-right ms-auto contact-pill__arrow" aria-hidden="true" />
-                    </a>
                     {profile.linkedin && (
                       <a className="contact-pill" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
                         <i className="bi bi-linkedin" aria-hidden="true" />

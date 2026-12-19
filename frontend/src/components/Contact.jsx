@@ -116,12 +116,6 @@ function Contact({ profile }) {
                 <span>{profile.email}</span>
               </a>
             </li>
-            <li>
-              <a className="contact-pill" href={`tel:${profile.phone.replace(/\s+/g, '')}`}>
-                <i className="bi bi-telephone-fill" aria-hidden="true" />
-                <span>{profile.phone}</span>
-              </a>
-            </li>
             {profile.linkedin && (
               <li>
                 <a className="contact-pill" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
