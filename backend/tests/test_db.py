@@ -18,11 +18,11 @@ def test_db_json_holds_cv_content():
     assert data["profile"]["email"] == "ruthwk2@gmail.com"
     assert [e["company"] for e in data["experience"]] == [
         "Freelance, International Clients",
-        "5-star resort & spa, Dead Sea",
+        "Mövenpick Resort & Spa Dead Sea",
         "Freelance, International Clients",
         "Honey & Dough Gourmet Cafe",
         "Freelance, Online Retail",
-        "International business hotel, Kuwait City",
+        "Courtyard by Marriott Hotel",
     ]
     assert sum(len(g["items"]) for g in data["skills"]) == 36
     assert len(data["education"]) == 3
