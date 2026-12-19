@@ -57,7 +57,7 @@ function About({ profile, stats, differentiators }) {
       id="about"
       eyebrow="About me"
       title="Calm, organised support you can rely on"
-      lead="10+ years of client-facing operations across three countries, now supporting founders remotely."
+      lead="10+ years of client-facing operations in Kenya and internationally, now supporting founders remotely."
       icon="bi-person-badge"
     >
       <div className="row g-4 g-lg-5 align-items-center mb-5">

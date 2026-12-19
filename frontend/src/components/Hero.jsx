@@ -130,7 +130,7 @@ function Hero({ profile, stats }) {
                 <div className="float-chip float-chip--br" aria-hidden="true">
                   <i className="bi bi-trophy" />
                   <span>
-                    <strong>{years.value}{years.suffix} years</strong> supporting leaders
+                    <strong>{years.value}{years.suffix} years</strong> in client-facing roles
                   </span>
                 </div>
               )}
