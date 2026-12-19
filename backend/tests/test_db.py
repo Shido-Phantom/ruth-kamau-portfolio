@@ -33,7 +33,7 @@ def test_db_json_holds_portfolio_sections():
     assert len(data["services"]) == 6
     assert len(data["process"]) == 4
     assert len(data["differentiators"]) == 4
-    assert {t["name"] for t in data["tools"]} >= {"Microsoft 365", "Google Workspace", "QuickBooks", "SQL"}
+    assert {t["name"] for t in data["tools"]} >= {"Microsoft 365", "Google Workspace", "QuickBooks", "Notion"}
     assert all(e["impact"] for e in data["experience"])
     assert data["profile"]["timeZone"] == "Africa/Nairobi"
 

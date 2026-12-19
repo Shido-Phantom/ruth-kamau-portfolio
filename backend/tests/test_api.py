@@ -15,7 +15,7 @@ def test_portfolio_returns_public_collections_only(client):
     body = res.get_json()
     assert set(body) == {
         "profile", "stats", "differentiators", "services", "tools", "skills",
-        "experience", "places", "process", "education", "testimonials",
+        "experience", "places", "process", "education", "testimonials", "packages",
     }
     assert body["profile"]["name"] == "Ruth Kamau"
     assert len(body["experience"]) == 6
