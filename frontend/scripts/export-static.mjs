@@ -9,7 +9,7 @@ const root = resolve(here, '..', '..');
 const dist = resolve(here, '..', 'dist');
 
 const REQUIRED = ['profile', 'stats', 'differentiators', 'services', 'tools', 'skills', 'experience', 'places', 'process', 'education', 'testimonials'];
-const CV_SOURCE = join(root, 'Ruth_Kamau_CV (2).docx');
+const CV_SOURCE = join(root, 'Ruth_Kamau_CV.docx');
 
 function fail(message) {
   console.error(`export-static: ${message}`);

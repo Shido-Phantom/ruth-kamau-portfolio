@@ -1,6 +1,6 @@
 # Ruth Kamau — Portfolio
 
-Personal portfolio built from `Ruth_Kamau_CV (2).docx`. All content lives in **`db.json`**, the single database for the site.
+Personal portfolio built from `Ruth_Kamau_CV.docx`. All content lives in **`db.json`**, the single database for the site.
 
 ```
 Portfolio/
@@ -66,7 +66,7 @@ To change the content, edit `db.json` and push; Netlify rebuilds the site.
 |--------|------------------|--------------------------------------------------------------------|
 | GET    | `/api/health`    | Liveness check                                                     |
 | GET    | `/api/portfolio` | Everything in `db.json` except `messages`                          |
-| GET    | `/api/cv`        | Downloads `Ruth_Kamau_CV (2).docx` as `Ruth_Kamau_CV.docx`         |
+| GET    | `/api/cv`        | Downloads `Ruth_Kamau_CV.docx` as `Ruth_Kamau_CV.docx`         |
 | POST   | `/api/messages`  | Contact form: validated by Marshmallow, appended to `db.json`     |
 
 `db.json` is validated against a Marshmallow schema at startup, so a malformed edit fails fast. Writes are atomic: the API writes a temp file, then swaps it in, under a lock. Reads are cached and re-parsed only when the file's modification time changes.

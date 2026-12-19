@@ -14,7 +14,7 @@ def create_app(config=None):
     app = Flask(__name__, static_folder=None)
     app.config.update(
         DB_PATH=ROOT / "db.json",
-        CV_PATH=ROOT / "Ruth_Kamau_CV (2).docx",
+        CV_PATH=ROOT / "Ruth_Kamau_CV.docx",
         FRONTEND_DIST=ROOT / "frontend" / "dist",
         MAX_CONTENT_LENGTH=16 * 1024,
     )

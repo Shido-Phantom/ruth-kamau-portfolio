@@ -146,7 +146,7 @@ def test_cv_downloads_as_named_attachment(client):
     assert res.status_code == 200
     assert "attachment" in res.headers["Content-Disposition"]
     assert "Ruth_Kamau_CV.docx" in res.headers["Content-Disposition"]
-    assert res.data == (ROOT / "Ruth_Kamau_CV (2).docx").read_bytes()
+    assert res.data == (ROOT / "Ruth_Kamau_CV.docx").read_bytes()
 
 
 def test_cv_missing_returns_json_404(db_path, tmp_path):
